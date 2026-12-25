@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LocalTranslate.App/LocalTranslate.App.csproj" />
+    <Project Path="src/LocalTranslate.Core/LocalTranslate.Core.csproj" />
+    <Project Path="src/LocalTranslate.Engines/LocalTranslate.Engines.csproj" />
+    <Project Path="src/LocalTranslate.Infrastructure/LocalTranslate.Infrastructure.csproj" />
+    <Project Path="src/LocalTranslate.Platform.Windows/LocalTranslate.Platform.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LocalTranslate.Tests/LocalTranslate.Tests.csproj" />
+  </Folder>
+</Solution>

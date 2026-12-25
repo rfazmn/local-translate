@@ -1,0 +1,124 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>
+  <CornerRadius x:Key="OverlayCornerRadius">10</CornerRadius>
+  <x:Double x:Key="TextControlPlaceholderOpacity">1</x:Double>
+  <Thickness x:Key="ButtonPadding">12,7</Thickness>
+  <Thickness x:Key="ButtonBorderThemeThickness">0</Thickness>
+  <SolidColorBrush x:Key="PageBrush" Color="{DynamicResource PageColor}" />
+  <SolidColorBrush x:Key="SurfaceBrush" Color="{DynamicResource SurfaceColor}" />
+  <SolidColorBrush x:Key="SoftBrush" Color="{DynamicResource SoftColor}" />
+  <SolidColorBrush x:Key="SoftHoverBrush" Color="{DynamicResource SoftHoverColor}" />
+  <SolidColorBrush x:Key="SoftPressedBrush" Color="{DynamicResource SoftPressedColor}" />
+  <SolidColorBrush x:Key="LineBrush" Color="{DynamicResource LineColor}" />
+  <SolidColorBrush x:Key="FieldLineBrush" Color="{DynamicResource FieldLineColor}" />
+  <SolidColorBrush x:Key="FieldLineHoverBrush" Color="{DynamicResource FieldLineHoverColor}" />
+  <SolidColorBrush x:Key="SwitchOffBrush" Color="{DynamicResource SwitchOffColor}" />
+  <SolidColorBrush x:Key="TextBrush" Color="{DynamicResource TextColor}" />
+  <SolidColorBrush x:Key="MutedBrush" Color="{DynamicResource MutedColor}" />
+  <SolidColorBrush x:Key="FaintBrush" Color="{DynamicResource FaintColor}" />
+  <SolidColorBrush x:Key="AccentBrush" Color="{DynamicResource AccentColor}" />
+  <SolidColorBrush x:Key="AccentHoverBrush" Color="{DynamicResource AccentHoverColor}" />
+  <SolidColorBrush x:Key="AccentPressedBrush" Color="{DynamicResource AccentPressedColor}" />
+  <SolidColorBrush x:Key="AccentSoftBrush" Color="{DynamicResource AccentSoftColor}" />
+  <SolidColorBrush x:Key="AccentTextBrush" Color="{DynamicResource AccentTextColor}" />
+
+  <SolidColorBrush x:Key="ButtonBackground" Color="{DynamicResource SoftColor}" />
+  <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{DynamicResource SoftHoverColor}" />
+  <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{DynamicResource SoftPressedColor}" />
+  <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="{DynamicResource SoftColor}" />
+  <SolidColorBrush x:Key="ButtonForeground" Color="{DynamicResource TextColor}" />
+  <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{DynamicResource TextColor}" />
+  <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{DynamicResource TextColor}" />
+  <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="{DynamicResource FaintColor}" />
+  <SolidColorBrush x:Key="RepeatButtonBackground" Color="{DynamicResource SoftColor}" />
+  <SolidColorBrush x:Key="RepeatButtonBackgroundPointerOver" Color="{DynamicResource SoftHoverColor}" />
+  <SolidColorBrush x:Key="RepeatButtonBackgroundPressed" Color="{DynamicResource SoftPressedColor}" />
+  <SolidColorBrush x:Key="AccentButtonBackground" Color="{DynamicResource AccentColor}" />
+  <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="{DynamicResource AccentHoverColor}" />
+  <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="{DynamicResource AccentPressedColor}" />
+  <SolidColorBrush x:Key="AccentButtonBackgroundDisabled" Color="{DynamicResource SoftColor}" />
+  <SolidColorBrush x:Key="AccentButtonForegroundDisabled" Color="{DynamicResource FaintColor}" />
+  <SolidColorBrush x:Key="HyperlinkButtonForeground" Color="{DynamicResource AccentTextColor}" />
+  <SolidColorBrush x:Key="HyperlinkButtonForegroundPointerOver" Color="{DynamicResource AccentTextColor}" />
+  <SolidColorBrush x:Key="HyperlinkButtonForegroundPressed" Color="{DynamicResource AccentTextColor}" />
+  <SolidColorBrush x:Key="HyperlinkButtonForegroundVisited" Color="{DynamicResource AccentTextColor}" />
+  <SolidColorBrush x:Key="HyperlinkButtonForegroundVisitedPointerOver" Color="{DynamicResource AccentTextColor}" />
+  <SolidColorBrush x:Key="HyperlinkButtonForegroundVisitedPressed" Color="{DynamicResource AccentTextColor}" />
+  <SolidColorBrush x:Key="TextControlForeground" Color="{DynamicResource TextColor}" />
+  <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="{DynamicResource TextColor}" />
+  <SolidColorBrush x:Key="TextControlForegroundFocused" Color="{DynamicResource TextColor}" />
+  <SolidColorBrush x:Key="TextControlBackground" Color="{DynamicResource SurfaceColor}" />
+  <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{DynamicResource SurfaceColor}" />
+  <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{DynamicResource SurfaceColor}" />
+  <SolidColorBrush x:Key="TextControlBorderBrush" Color="{DynamicResource FieldLineColor}" />
+  <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="{DynamicResource FieldLineHoverColor}" />
+  <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="{DynamicResource AccentColor}" />
+  <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="{DynamicResource MutedColor}" />
+  <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="{DynamicResource MutedColor}" />
+  <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="{DynamicResource MutedColor}" />
+  <SolidColorBrush x:Key="ComboBoxForeground" Color="{DynamicResource TextColor}" />
+  <SolidColorBrush x:Key="ComboBoxBackground" Color="{DynamicResource SurfaceColor}" />
+  <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="{DynamicResource SurfaceColor}" />
+  <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="{DynamicResource SoftColor}" />
+  <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="{DynamicResource FieldLineColor}" />
+  <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="{DynamicResource FieldLineHoverColor}" />
+  <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="{DynamicResource FieldLineHoverColor}" />
+  <SolidColorBrush x:Key="ComboBoxDropDownGlyphForeground" Color="{DynamicResource MutedColor}" />
+  <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="{DynamicResource SurfaceColor}" />
+  <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="{DynamicResource FieldLineColor}" />
+  <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="{DynamicResource SoftColor}" />
+  <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed" Color="{DynamicResource SoftHoverColor}" />
+  <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="{DynamicResource AccentSoftColor}" />
+  <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="{DynamicResource AccentSoftColor}" />
+  <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="{DynamicResource AccentSoftColor}" />
+  <SolidColorBrush x:Key="ComboBoxItemForegroundSelected" Color="{DynamicResource AccentTextColor}" />
+  <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPointerOver" Color="{DynamicResource AccentTextColor}" />
+  <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPressed" Color="{DynamicResource AccentTextColor}" />
+  <SolidColorBrush x:Key="ToolTipBackground" Color="{DynamicResource SurfaceColor}" />
+  <SolidColorBrush x:Key="ToolTipForeground" Color="{DynamicResource TextColor}" />
+  <SolidColorBrush x:Key="ToolTipBorderBrush" Color="{DynamicResource FieldLineColor}" />
+
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="PageColor">#F3F5FA</Color>
+      <Color x:Key="SurfaceColor">#FFFFFF</Color>
+      <Color x:Key="SoftColor">#E9EDF6</Color>
+      <Color x:Key="SoftHoverColor">#DDE4F1</Color>
+      <Color x:Key="SoftPressedColor">#D0D9EA</Color>
+      <Color x:Key="LineColor">#E1E6F0</Color>
+      <Color x:Key="FieldLineColor">#C6CFDF</Color>
+      <Color x:Key="FieldLineHoverColor">#9AA6BC</Color>
+      <Color x:Key="SwitchOffColor">#838EA4</Color>
+      <Color x:Key="TextColor">#1E2536</Color>
+      <Color x:Key="MutedColor">#566076</Color>
+      <Color x:Key="FaintColor">#8C95A8</Color>
+      <Color x:Key="AccentColor">#2563EB</Color>
+      <Color x:Key="AccentHoverColor">#1D55D0</Color>
+      <Color x:Key="AccentPressedColor">#1A4AB6</Color>
+      <Color x:Key="AccentSoftColor">#DEE8FD</Color>
+      <Color x:Key="AccentTextColor">#1D4FC4</Color>
+      <BoxShadows x:Key="OverlayShadow">0 2 10 0 #2E1E2536</BoxShadows>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <Color x:Key="PageColor">#15181F</Color>
+      <Color x:Key="SurfaceColor">#1E222B</Color>
+      <Color x:Key="SoftColor">#2B313D</Color>
+      <Color x:Key="SoftHoverColor">#363D4B</Color>
+      <Color x:Key="SoftPressedColor">#414959</Color>
+      <Color x:Key="LineColor">#2D333F</Color>
+      <Color x:Key="FieldLineColor">#434C5D</Color>
+      <Color x:Key="FieldLineHoverColor">#66718A</Color>
+      <Color x:Key="SwitchOffColor">#717C93</Color>
+      <Color x:Key="TextColor">#E7EAF2</Color>
+      <Color x:Key="MutedColor">#A6AFC1</Color>
+      <Color x:Key="FaintColor">#757F94</Color>
+      <Color x:Key="AccentColor">#356BE8</Color>
+      <Color x:Key="AccentHoverColor">#2F61D6</Color>
+      <Color x:Key="AccentPressedColor">#2856C0</Color>
+      <Color x:Key="AccentSoftColor">#243352</Color>
+      <Color x:Key="AccentTextColor">#A3C0FF</Color>
+      <BoxShadows x:Key="OverlayShadow">0 2 10 0 #80000000</BoxShadows>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

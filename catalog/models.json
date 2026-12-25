@@ -1,0 +1,1429 @@
+{
+  "models": [
+    {
+      "id": "opus-mt-tc-big-en-tr",
+      "name": "OPUS-MT big: English to Turkish",
+      "sourceLanguage": "en",
+      "targetLanguage": "tr",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Higher-quality \"transformer-big\" model, stored with 8-bit weights.",
+      "repository": "onnx-community/opus-mt-tc-big-en-tr",
+      "revision": "ce128ea834a090aca240e4e113e7756e06cc78e0",
+      "originalRepository": "Helsinki-NLP/opus-mt-tc-big-en-tr",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by onnx-community.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1099,
+          "sha256": "f377425d2cd0b78df07c120c621f1924d3215c46ff4d6e100707054d0a526f8c"
+        },
+        {
+          "path": "source.spm",
+          "size": 796953,
+          "sha256": "180d3f94ddfee5585d78b702290ded0f4f9bd40f299349c8383b32a579fefad4"
+        },
+        {
+          "path": "target.spm",
+          "size": 833391,
+          "sha256": "cd0c475692178b6c626aadaef01bd8f98d8053946938e4e67005fc1e4811d797"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1501287,
+          "sha256": "01ef522455d2bf22b0716416ee34688cc2b3f5fa257f742665d21b6acc450ac1"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 135730164,
+          "sha256": "58bfc076347346049a52a8d53b1f6e4664af74e9737aded374d7d1f78805f46e"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 395716769,
+          "sha256": "23223bce303d925b119ec905b9422a2814e7ad5f96275407be1d387b13879147"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-tr-en",
+      "name": "OPUS-MT: Turkish to English",
+      "sourceLanguage": "tr",
+      "targetLanguage": "en",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-tr-en",
+      "revision": "78247f41f354af036d24e6f0f8a3d02c6806f96e",
+      "originalRepository": "Helsinki-NLP/opus-mt-tr-en",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "c7997f0312362bd4b67b8f5184dd0ce9a09a8c6bfe76bddd1f7c5d1c58966fe0"
+        },
+        {
+          "path": "source.spm",
+          "size": 839750,
+          "sha256": "4a6356e3ee892f2896dbf0b5cabeb51fdf16e03c70b0702cefc8b847e504241c"
+        },
+        {
+          "path": "target.spm",
+          "size": 796647,
+          "sha256": "4cc15427e50b80e53b7dcf5f4d8a52edfe219b8d8e290c031f5578f5760b335f"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1688744,
+          "sha256": "74f0a0f39956b77598d9654201cb1a178bd421360a4c5d87805089320de0677b"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 51562398,
+          "sha256": "b9b73903b99de7303f3c465b335a9cb695ba6c9c93ef527064f5fe2cf7a3235f"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 58865012,
+          "sha256": "b32325078cf0370f3741a2b22f2bc11a94e219c6ecc56a27eaee1e0f40e24b04"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-en-de",
+      "name": "OPUS-MT: English to German",
+      "sourceLanguage": "en",
+      "targetLanguage": "de",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-en-de",
+      "revision": "1ca130c44c4c5441ef16d48aae521a424ab644f7",
+      "originalRepository": "Helsinki-NLP/opus-mt-en-de",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1411,
+          "sha256": "517955ebf66cd6523f9982851dd41771b74fb2d9c00b4933ba2922ac7a63336f"
+        },
+        {
+          "path": "source.spm",
+          "size": 768489,
+          "sha256": "678f2a1177d8389f67b66299762dcc4fc567e89b07e212ba91b0c56daecf47ce"
+        },
+        {
+          "path": "target.spm",
+          "size": 796845,
+          "sha256": "bbd1f495eea99c8e21ae086d9146e0fa7b096c3dfdd9ba07ab8b631889df5c9b"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1389436,
+          "sha256": "d5acea957b265a78554999144459c5e391e0df525864edc8287bc090290baa44"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 49366942,
+          "sha256": "15834b45fabd2dfb8c6c029b3ca3e7289aeefd90ece798ce42bcf548d1bd3b8d"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 56652404,
+          "sha256": "8b46a825964cdd182fe47cc780f0fb87d357eae1f47cf20aa63c1c09be5b510c"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-de-en",
+      "name": "OPUS-MT: German to English",
+      "sourceLanguage": "de",
+      "targetLanguage": "en",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-de-en",
+      "revision": "399dfd68706739fffd503f876093e455ae268a06",
+      "originalRepository": "Helsinki-NLP/opus-mt-de-en",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "6754743ec4754957d8552dad869d1314f3af6626b67446ec4cebe5e2fbaa0fc4"
+        },
+        {
+          "path": "source.spm",
+          "size": 796845,
+          "sha256": "bbd1f495eea99c8e21ae086d9146e0fa7b096c3dfdd9ba07ab8b631889df5c9b"
+        },
+        {
+          "path": "target.spm",
+          "size": 768489,
+          "sha256": "678f2a1177d8389f67b66299762dcc4fc567e89b07e212ba91b0c56daecf47ce"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1389436,
+          "sha256": "d5acea957b265a78554999144459c5e391e0df525864edc8287bc090290baa44"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 49366942,
+          "sha256": "4cedda8f8c89b72a42b3c6cd1e7a27f2de24457093e3bf80cb3e46829641fcd8"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 56652404,
+          "sha256": "4712800584b2d77c2f9e620bf29523e2b20b62f65ade5011ee01780e2b0ea5d3"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-en-fr",
+      "name": "OPUS-MT: English to French",
+      "sourceLanguage": "en",
+      "targetLanguage": "fr",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-en-fr",
+      "revision": "28726206f80896b90035bd99cccd5cc1e151f916",
+      "originalRepository": "Helsinki-NLP/opus-mt-en-fr",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1411,
+          "sha256": "b522b73fcc86f77981349c1df2a2e041eed0dbcbea4acf2635019cf21d51ffc0"
+        },
+        {
+          "path": "source.spm",
+          "size": 778395,
+          "sha256": "173e9f493a668fe396d599e28d414a201193094e6ffd7a4678e5aab0f6d3d838"
+        },
+        {
+          "path": "target.spm",
+          "size": 802397,
+          "sha256": "78d0e717c77053f1c4b856d8661d9cb87c64f083a35418c087b9146300e4f585"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1458196,
+          "sha256": "f2ba9c69ae20f96b8bd821239a9152be422394f980350b77907cffc183db5f2d"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 50090398,
+          "sha256": "0a81bdba62f53223740a8c6c6f58e716eba8ea1f92dfa569caf27ed5e3b6a0f7"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 57381512,
+          "sha256": "333b244bce16023df04541c8cf9fd60aec9b0569da393c4b831d561897b0bda8"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-fr-en",
+      "name": "OPUS-MT: French to English",
+      "sourceLanguage": "fr",
+      "targetLanguage": "en",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-fr-en",
+      "revision": "6b166a182780e118c997879d0ad5be4b53671644",
+      "originalRepository": "Helsinki-NLP/opus-mt-fr-en",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1411,
+          "sha256": "6c2851f154d7b88c7767e4fdcf8a5694a36a456bfa6cbcde1b13fdbade3b56f6"
+        },
+        {
+          "path": "source.spm",
+          "size": 802397,
+          "sha256": "78d0e717c77053f1c4b856d8661d9cb87c64f083a35418c087b9146300e4f585"
+        },
+        {
+          "path": "target.spm",
+          "size": 778395,
+          "sha256": "173e9f493a668fe396d599e28d414a201193094e6ffd7a4678e5aab0f6d3d838"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1458196,
+          "sha256": "f2ba9c69ae20f96b8bd821239a9152be422394f980350b77907cffc183db5f2d"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 50090398,
+          "sha256": "e727cb26ac6bf816394c49671af69c9ae5798868fed1e40849872415dffc1772"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 57381512,
+          "sha256": "73bc7ac8e29c42e6f212ebcc29a2991d3646a04aabb642c0036aa54b40e4e1a9"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-en-es",
+      "name": "OPUS-MT: English to Spanish",
+      "sourceLanguage": "en",
+      "targetLanguage": "es",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-en-es",
+      "revision": "4b002a4c7edd54a7ced58877258b87f7efd3f892",
+      "originalRepository": "Helsinki-NLP/opus-mt-en-es",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1468,
+          "sha256": "499eae1f97eeba63172fc884f92fd727ae803b7ceb79c0f653aa4b011152af2f"
+        },
+        {
+          "path": "source.spm",
+          "size": 801636,
+          "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791"
+        },
+        {
+          "path": "target.spm",
+          "size": 825924,
+          "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1720044,
+          "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 52899742,
+          "sha256": "03434edd1147e6c49e22066e9dc5888235e99cc35a6711d1c4ea5b06455d5da9"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 60212804,
+          "sha256": "58ee5ddd6e22d1693d8722b90c1486afb93700a4376cf28fd74175052ad530ae"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-es-en",
+      "name": "OPUS-MT: Spanish to English",
+      "sourceLanguage": "es",
+      "targetLanguage": "en",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-es-en",
+      "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+      "originalRepository": "Helsinki-NLP/opus-mt-es-en",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1433,
+          "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d"
+        },
+        {
+          "path": "source.spm",
+          "size": 825924,
+          "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3"
+        },
+        {
+          "path": "target.spm",
+          "size": 801636,
+          "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1720044,
+          "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 52899742,
+          "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 60212804,
+          "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-en-it",
+      "name": "OPUS-MT: English to Italian",
+      "sourceLanguage": "en",
+      "targetLanguage": "it",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-en-it",
+      "revision": "075406e3c8c2c30634d4a1bd8f00c21d9e162011",
+      "originalRepository": "Helsinki-NLP/opus-mt-en-it",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "1cf40ab3aa16e8b6ea7c9766981de1da705a161564c0d5ad187c1e62e5c8ee85"
+        },
+        {
+          "path": "source.spm",
+          "size": 789468,
+          "sha256": "2efff2c37e51842c2817a6770280979b5dd803cebbe2928e576d42a888f89537"
+        },
+        {
+          "path": "target.spm",
+          "size": 813725,
+          "sha256": "ef5b179cd5933782af78595099807b5c0156bd67665e4c3af425c7aec6d02d34"
+        },
+        {
+          "path": "vocab.json",
+          "size": 2511647,
+          "sha256": "40c98ffc0013f2f09ed9127418131738ad9c2de4d8f7f52d52532332bb2bf78c"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 60597150,
+          "sha256": "b51c5110c7ba356ef01ee400d427afe162e657de1d7a2e9a40deedd811b49e6f"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 67970348,
+          "sha256": "f9db146ed7665ea7d437dc4df564e3af5df923366de4d52aaf2c4b4e3e4ae4f1"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-it-en",
+      "name": "OPUS-MT: Italian to English",
+      "sourceLanguage": "it",
+      "targetLanguage": "en",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-it-en",
+      "revision": "fd0b89b9c052adc1f2f64152f555aa17353728be",
+      "originalRepository": "Helsinki-NLP/opus-mt-it-en",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "4b82a23b7a91b213a934db70d0a33712a739fdd7c5686b02d89642d7dcfc7ac4"
+        },
+        {
+          "path": "source.spm",
+          "size": 813709,
+          "sha256": "1bd307e2756991d470e4b40172147f7889b46a323b1a9a2150e66274825b1f21"
+        },
+        {
+          "path": "target.spm",
+          "size": 789549,
+          "sha256": "5d0ea845f1daa59c379e797de366607b75594935f7c6d476c933e527bf25e0a8"
+        },
+        {
+          "path": "vocab.json",
+          "size": 2530593,
+          "sha256": "08e5b03ab20b2b9b85d41aed1b36dce2650afcb6e96274a06b7869b2e06884d5"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 60773278,
+          "sha256": "a025d2d85c90da23880116b67175e43e71921d8d2bf446b9f1eacdc86015aa4c"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 68147852,
+          "sha256": "aebc2789cd2ef8062fbda020bac90b61e68458ba98a4c43cea63c1d2310ba2b8"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-en-pt",
+      "name": "OPUS-MT: English to Portuguese",
+      "sourceLanguage": "en",
+      "targetLanguage": "pt",
+      "targetMarker": ">>pt<<",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-en-ROMANCE",
+      "revision": "9d2ba69ac80c8e8453c3d9a1e2323a0e7b8ca3cd",
+      "originalRepository": "Helsinki-NLP/opus-mt-en-ROMANCE",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1508,
+          "sha256": "dc4f6f9ffbbf1196ff9e8329e5666fe190aef1b1c6806649d86b962b9bde292c"
+        },
+        {
+          "path": "source.spm",
+          "size": 779155,
+          "sha256": "b1f89e7b05828846baf19109a61029a36838f1c4f3defc218e6aee0ee2787864"
+        },
+        {
+          "path": "target.spm",
+          "size": 799001,
+          "sha256": "5e54632fe5ce5ef4108a827daccc121b7cd4ea589fbb4bd856b8dd06086166b2"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1587364,
+          "sha256": "d9c3b6b01d3a9c9403befa60fd17e4a50dc4929698e3d6b9c2e7f066a9d1f041"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 52899742,
+          "sha256": "b4ddfd9338ba3d7c6b9c2d1410ed94fb7e06741226918cef6148031101bbd019"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 60212804,
+          "sha256": "b5f6d442da7fa69f9d500df90373d2fdca4f799c43696b41888353b5c3c8eb13"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-pt-en",
+      "name": "OPUS-MT: Portuguese to English",
+      "sourceLanguage": "pt",
+      "targetLanguage": "en",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-ROMANCE-en",
+      "revision": "f60feaabe8bb435a5871e7702b25f53a01e770f8",
+      "originalRepository": "Helsinki-NLP/opus-mt-ROMANCE-en",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1361,
+          "sha256": "df1876a346b1852ef4590bc74c6e180eb2ba10193cf2bded24c31876f357d83c"
+        },
+        {
+          "path": "source.spm",
+          "size": 800087,
+          "sha256": "baeab21ec00d0b490382b82499ef0348235c5a8e75de28aec8290adf62b007c4"
+        },
+        {
+          "path": "target.spm",
+          "size": 779494,
+          "sha256": "121d4e0a20cda2052945d790d335f421f7bea7fa6b0ff7fbc9112eed5f12036f"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1590308,
+          "sha256": "32c8eeec099b448425a7da4e09ec10acbe424a733780c9bcec2062846f03e706"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 52899741,
+          "sha256": "13750ba31ee80c88f6bbb28aa03320674c50394efb95f791d5c4f5c8894232bf"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 60212803,
+          "sha256": "5c0d95a8072a463c747343cf25ac9b4a17e9a90e08131e7efab12691ca13c979"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-en-nl",
+      "name": "OPUS-MT: English to Dutch",
+      "sourceLanguage": "en",
+      "targetLanguage": "nl",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-en-nl",
+      "revision": "c3a0541231a7329b4492809fc2bd7ab7d2ceb0bc",
+      "originalRepository": "Helsinki-NLP/opus-mt-en-nl",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "3469caf791a6a038451e418d4254434087c94afc7d9676c03d38b9c64ce258c5"
+        },
+        {
+          "path": "source.spm",
+          "size": 789525,
+          "sha256": "d05781fde84b8793191528a7a176e1b17f96265388f602379ee6ae3139f59141"
+        },
+        {
+          "path": "target.spm",
+          "size": 813866,
+          "sha256": "f538d23d4b30641cd97c608d2a83890d503aa1286a5560f19ef949404a786e94"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1794274,
+          "sha256": "b1fba91c620564d90848c5f77b03f13d17949790f8e7c7741e4a8ea13b8b0d91"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 53937565,
+          "sha256": "0febb990f8ca8ed9fd3e0017dfcb55ec5293999f20ead81d2bb4370e9e3120ff"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 61258735,
+          "sha256": "5f8034fddc4cdcb6fa6c3b64a06e1cd9b1955c0c6dcd13e0e47610ab99ac4a99"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-nl-en",
+      "name": "OPUS-MT: Dutch to English",
+      "sourceLanguage": "nl",
+      "targetLanguage": "en",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-nl-en",
+      "revision": "82c42d95d1508037cbe7172d85fd4e940a2f3584",
+      "originalRepository": "Helsinki-NLP/opus-mt-nl-en",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "e03f36d5475954f1c09b08d0da68d6ea06a051e299a399e740554ed768d2a99c"
+        },
+        {
+          "path": "source.spm",
+          "size": 813866,
+          "sha256": "f538d23d4b30641cd97c608d2a83890d503aa1286a5560f19ef949404a786e94"
+        },
+        {
+          "path": "target.spm",
+          "size": 789525,
+          "sha256": "d05781fde84b8793191528a7a176e1b17f96265388f602379ee6ae3139f59141"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1794274,
+          "sha256": "b1fba91c620564d90848c5f77b03f13d17949790f8e7c7741e4a8ea13b8b0d91"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 53937566,
+          "sha256": "7b8b1e9071bed8e2394e3bd2f65b952700b1dd1293d087141134c8bac018653b"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 61258736,
+          "sha256": "ad4df9a08f16952c0d9ee06807f54d62fcd07a9109c2c0b8ea05a4422d7bf4d7"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-en-ru",
+      "name": "OPUS-MT: English to Russian",
+      "sourceLanguage": "en",
+      "targetLanguage": "ru",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-en-ru",
+      "revision": "e050376e960175e8ddc5cff85025dc8436cddd68",
+      "originalRepository": "Helsinki-NLP/opus-mt-en-ru",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "db16bf0ea7bac239273214c3b9ab44577884227371a9a25e0191b7baf8d6f167"
+        },
+        {
+          "path": "source.spm",
+          "size": 802781,
+          "sha256": "16bebef1389a0b8ab452772c4e35b9e605e5713f8ac7baa71ca701394eaa086d"
+        },
+        {
+          "path": "target.spm",
+          "size": 1080169,
+          "sha256": "745998e51ba5b058e38b7ac7765c25c43ed5c1c39cc92b27163b9b2e323c9d7c"
+        },
+        {
+          "path": "vocab.json",
+          "size": 2726796,
+          "sha256": "5cf0d95d930d8d3e783c9e2f46a72f08b43a18060dab4ddefbcb66a733efedcb"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 51628446,
+          "sha256": "97f28d8295d231b7da721ded06fa8c034787df2122cd8f85b904abdc4d15bd53"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 58931576,
+          "sha256": "7efefcd793a5663bc204224a92a123524f3dfe2ffad59e5f73d6734d1b11ad04"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-ru-en",
+      "name": "OPUS-MT: Russian to English",
+      "sourceLanguage": "ru",
+      "targetLanguage": "en",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-ru-en",
+      "revision": "afe8c6c738ec81b6d033fd8f44f9678a639a7c67",
+      "originalRepository": "Helsinki-NLP/opus-mt-ru-en",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "60dc7d0906dbe42a1d740cdd7e84ce1534685b81fbe16005a0301adac69086ce"
+        },
+        {
+          "path": "source.spm",
+          "size": 1080169,
+          "sha256": "745998e51ba5b058e38b7ac7765c25c43ed5c1c39cc92b27163b9b2e323c9d7c"
+        },
+        {
+          "path": "target.spm",
+          "size": 802781,
+          "sha256": "16bebef1389a0b8ab452772c4e35b9e605e5713f8ac7baa71ca701394eaa086d"
+        },
+        {
+          "path": "vocab.json",
+          "size": 2726796,
+          "sha256": "5cf0d95d930d8d3e783c9e2f46a72f08b43a18060dab4ddefbcb66a733efedcb"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 51628446,
+          "sha256": "c10df0466540534bb70c4402d539c349b8bfa9968184cad89f51408cf13e7eb7"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 58931576,
+          "sha256": "25e7ff97b201bce64ab9c39749761d657b70b8602bcbc1ce01c67f713e90ffdf"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-en-sv",
+      "name": "OPUS-MT: English to Swedish",
+      "sourceLanguage": "en",
+      "targetLanguage": "sv",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-en-sv",
+      "revision": "33d522d806c041cdebecd549c558d22a2b9b4ea4",
+      "originalRepository": "Helsinki-NLP/opus-mt-en-sv",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "5e2d3cf07dc92aa6c6dd82b9d552a4c1d7ef43f60c5054804ac2e4ee232e552d"
+        },
+        {
+          "path": "source.spm",
+          "size": 790085,
+          "sha256": "70d69a2c08a7a2c18e4529c8ff62886aad2f8fd0e94fedeafe4bafc47a5f0d69"
+        },
+        {
+          "path": "target.spm",
+          "size": 815294,
+          "sha256": "845278915ae2a708063110903d08c1e75ebb36607ef16ec9530955e1e95e62b8"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1404356,
+          "sha256": "460d831ec477916c208f144b0d2368385d78626b946dca077a3e86ae33f0f644"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 48513438,
+          "sha256": "2477c172f2001ee486f2d21e452c4d74838af973dfb58d00cf53632c2e3f3dba"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 55792232,
+          "sha256": "9aa80d76a5c67a89e208367cb0b3315dffbedcc685ce86da0ef9b99442695ee3"
+        }
+      ],
+      "isImported": false
+    },
+    {
+      "id": "opus-mt-sv-en",
+      "name": "OPUS-MT: Swedish to English",
+      "sourceLanguage": "sv",
+      "targetLanguage": "en",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-sv-en",
+      "revision": "63a40256869b6a2b29a84e47aa7f03524fa5f3a2",
+      "originalRepository": "Helsinki-NLP/opus-mt-sv-en",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "dfcd75781057f34a0fe027f3c85336b88b8a0c9ae788575bb8057281872623d5"
+        },
+        {
+          "path": "source.spm",
+          "size": 815294,
+          "sha256": "845278915ae2a708063110903d08c1e75ebb36607ef16ec9530955e1e95e62b8"
+        },
+        {
+          "path": "target.spm",
+          "size": 790085,
+          "sha256": "70d69a2c08a7a2c18e4529c8ff62886aad2f8fd0e94fedeafe4bafc47a5f0d69"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1404356,
+          "sha256": "460d831ec477916c208f144b0d2368385d78626b946dca077a3e86ae33f0f644"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 48513438,
+          "sha256": "07ae6446ef6520117da869986e396ee55b05c471124ff851399701253fb306cc"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 55792232,
+          "sha256": "29973afcd575cc61d17133d432fa1a81d8ba1f4b717b247384c2eb11342a472d"
+        }
+      ],
+      "isImported": false
+    },
+    {
+      "id": "opus-mt-en-da",
+      "name": "OPUS-MT: English to Danish",
+      "sourceLanguage": "en",
+      "targetLanguage": "da",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-en-da",
+      "revision": "33862dc071a5cc43e821e60742553c501c587e77",
+      "originalRepository": "Helsinki-NLP/opus-mt-en-da",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "9c4c6652a8bfd906673b85194060e4fc13bb5521f7357f3cb573c6d6c37c7947"
+        },
+        {
+          "path": "source.spm",
+          "size": 788462,
+          "sha256": "08d1d21ea3f6f80f06484db753c1a60238b2acfe4aa0fafd496be869857f697f"
+        },
+        {
+          "path": "target.spm",
+          "size": 819654,
+          "sha256": "c97d12d35fe411947392d927f0be14985e2ea0e5cf258164db7f37780563ca15"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1499868,
+          "sha256": "c329aacdc29f1f83df0a4d32ded5858405cccb3ff45558fb2dd0f07d04ad558b"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 49791390,
+          "sha256": "0b607addd3d4eb4ab6560cbcdac6f0018bf90b52eee2069412ba9f4a2e00f2f6"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 57080168,
+          "sha256": "0e612107b64044539d273234c9baeea724f47d0523156443426cc781bc9834d0"
+        }
+      ],
+      "isImported": false
+    },
+    {
+      "id": "opus-mt-da-en",
+      "name": "OPUS-MT: Danish to English",
+      "sourceLanguage": "da",
+      "targetLanguage": "en",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-da-en",
+      "revision": "6496d5e47a016552357be8f06294096609256ac4",
+      "originalRepository": "Helsinki-NLP/opus-mt-da-en",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "ae9bd343d197231b82cb92382199f820665e75d0d26ee9b51c9881782d4e3640"
+        },
+        {
+          "path": "source.spm",
+          "size": 819654,
+          "sha256": "c97d12d35fe411947392d927f0be14985e2ea0e5cf258164db7f37780563ca15"
+        },
+        {
+          "path": "target.spm",
+          "size": 788462,
+          "sha256": "08d1d21ea3f6f80f06484db753c1a60238b2acfe4aa0fafd496be869857f697f"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1499868,
+          "sha256": "c329aacdc29f1f83df0a4d32ded5858405cccb3ff45558fb2dd0f07d04ad558b"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 49791389,
+          "sha256": "0c4522c24f540c82a3e5ae58a079a9919448adf23798142a1821f189646715d7"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 57080167,
+          "sha256": "871e5ed856e41b95f1a7b32ff4cdb683e1092963bf2300d502298a1fcb4fb0ed"
+        }
+      ],
+      "isImported": false
+    },
+    {
+      "id": "opus-mt-en-fi",
+      "name": "OPUS-MT: English to Finnish",
+      "sourceLanguage": "en",
+      "targetLanguage": "fi",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-en-fi",
+      "revision": "4e5799273dbd7cce94c1e99cc9d3acb9f191b8eb",
+      "originalRepository": "Helsinki-NLP/opus-mt-en-fi",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1356,
+          "sha256": "ae3b9d95d8e812898f9fdf6b18d0c8a594b2514b604dfb391947bf1086093be4"
+        },
+        {
+          "path": "source.spm",
+          "size": 803110,
+          "sha256": "412535c7eb38271082f86d9574881af46057dddaf17be876da8021557104a488"
+        },
+        {
+          "path": "target.spm",
+          "size": 842303,
+          "sha256": "1addb756ec0588680d57e8b9cd26c0d004e551053de4bfba4542886e0bb52caf"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1722260,
+          "sha256": "5b96eb2965f1f9e0d52408bf83bfa113b3ae32cefd1f6d4f8529966db5938ad1"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 52899742,
+          "sha256": "874d962be7b3d5dadae3e98a156b2df0344febaa17809f6f0411ce23a59ff4c3"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 60212804,
+          "sha256": "58759988d510656029ef9ea744efdda9fd66dbfb689333abe7fb29bca7b239f3"
+        }
+      ],
+      "isImported": false
+    },
+    {
+      "id": "opus-mt-fi-en",
+      "name": "OPUS-MT: Finnish to English",
+      "sourceLanguage": "fi",
+      "targetLanguage": "en",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-fi-en",
+      "revision": "a623e4812687be788e3ab720c8a950ab64704793",
+      "originalRepository": "Helsinki-NLP/opus-mt-fi-en",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1389,
+          "sha256": "9ff0e3a1c47345550bc568858b9e2817011f20a798886e31f2610d4d179d370d"
+        },
+        {
+          "path": "source.spm",
+          "size": 831865,
+          "sha256": "82fcb74f79c5f5b5bf0fe73f7dfb6a646efa50ffb4b2a0cd564a1193c78a032e"
+        },
+        {
+          "path": "target.spm",
+          "size": 789795,
+          "sha256": "ec7b44af3bba8e0439b9cf203adf29e37921ae6711491d138e219b9f1b69d84c"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1497241,
+          "sha256": "df0ff4337b256c5a4709f0c427430d3fc9977fe8cf03b89ad4a45e02faefd6d2"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 50164638,
+          "sha256": "3891d400cfe8693a6f590078302dabc15cbc7289e194a9261d90eceee573dc82"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 57456332,
+          "sha256": "320fb97fed0f0989a3a1a4777f77a8b236f41c2b59c4503f659f5eea5b5f01c6"
+        }
+      ],
+      "isImported": false
+    },
+    {
+      "id": "opus-mt-en-cs",
+      "name": "OPUS-MT: English to Czech",
+      "sourceLanguage": "en",
+      "targetLanguage": "cs",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-en-cs",
+      "revision": "ed163ca109a93297e2f055eb3397bd33230141ad",
+      "originalRepository": "Helsinki-NLP/opus-mt-en-cs",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "48ac9f080ff079b5a10ae477482917da6606d2a0743e800c0e87980d54564836"
+        },
+        {
+          "path": "source.spm",
+          "size": 788721,
+          "sha256": "8cb772d24cbd559a9e0c5dfd4726e1201b07497af59189f107dd812bff1909e7"
+        },
+        {
+          "path": "target.spm",
+          "size": 829548,
+          "sha256": "a2e6d98cdd54d80ad404ad493a7755e723c8d619e998840eba682e3e3fe25e33"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1721470,
+          "sha256": "47ef94974271468a6d5dfddd40db2c5251ff5bfccb8b9fe4eee17ed28ed3e663"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 51623838,
+          "sha256": "5ca546c92abb310fc14e5dcfc421252a83b1595ca91d117cac9afda7ab7d7c38"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 58926932,
+          "sha256": "a56fdbde5ee225f0e318cad4a1dae98a4831b8f283a2128e72353849a7f614f6"
+        }
+      ],
+      "isImported": false
+    },
+    {
+      "id": "opus-mt-cs-en",
+      "name": "OPUS-MT: Czech to English",
+      "sourceLanguage": "cs",
+      "targetLanguage": "en",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-cs-en",
+      "revision": "c9f7336d1cf49ba5b7a412cba3b86999fa781716",
+      "originalRepository": "Helsinki-NLP/opus-mt-cs-en",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "db113ab9487da89ff417e50033d87fe084ebc18465677ddbaae62bd323a8d461"
+        },
+        {
+          "path": "source.spm",
+          "size": 829548,
+          "sha256": "a2e6d98cdd54d80ad404ad493a7755e723c8d619e998840eba682e3e3fe25e33"
+        },
+        {
+          "path": "target.spm",
+          "size": 788721,
+          "sha256": "8cb772d24cbd559a9e0c5dfd4726e1201b07497af59189f107dd812bff1909e7"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1721470,
+          "sha256": "47ef94974271468a6d5dfddd40db2c5251ff5bfccb8b9fe4eee17ed28ed3e663"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 51623838,
+          "sha256": "df08c5a2382cf5a801862f5bc8064cfa5665442db8e7a560d6e580a3d2222e4c"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 58926932,
+          "sha256": "811d43692ec5d65ff1dd9da69044b68cb867d225346f912309cd2be834115e66"
+        }
+      ],
+      "isImported": false
+    },
+    {
+      "id": "opus-mt-en-hu",
+      "name": "OPUS-MT: English to Hungarian",
+      "sourceLanguage": "en",
+      "targetLanguage": "hu",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-en-hu",
+      "revision": "1b7df958c1bd8f094eff1ce76d536468923ed7e3",
+      "originalRepository": "Helsinki-NLP/opus-mt-en-hu",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "83a2546555e427ab63c2afb161d5c4ff2e2ca4bc108c186750f7d2b7f3a4488b"
+        },
+        {
+          "path": "source.spm",
+          "size": 792289,
+          "sha256": "13cc9fb7021c19589da645e49efe801ac51e9563db22da262156903ddb98cea6"
+        },
+        {
+          "path": "target.spm",
+          "size": 849914,
+          "sha256": "e53f2bee88be1541f17929195532b2c77e5bbd6dfb69aeb0589d8fe457a2b6b0"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1690844,
+          "sha256": "a298c9bcefb63d18f091ef18d674a6b78a424b910aa6c0df1698dfbb3fb79252"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 51630494,
+          "sha256": "f78d4af0a91fc534b0d0267e85fc7164d326a7b8fb18f46472e2f70d443230af"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 58933640,
+          "sha256": "b9d9f644444b8cf89aa24e8c4347d247537a25d8d850919843082ce7f44ea9ee"
+        }
+      ],
+      "isImported": false
+    },
+    {
+      "id": "opus-mt-hu-en",
+      "name": "OPUS-MT: Hungarian to English",
+      "sourceLanguage": "hu",
+      "targetLanguage": "en",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-hu-en",
+      "revision": "c9e8a7617fb4cb4fca3785c5bb22cfe457cde00b",
+      "originalRepository": "Helsinki-NLP/opus-mt-hu-en",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "5a93f022de4c82b858d12df9dfafeff11142c2861cfe5009c420060f9fdf7eb4"
+        },
+        {
+          "path": "source.spm",
+          "size": 849914,
+          "sha256": "e53f2bee88be1541f17929195532b2c77e5bbd6dfb69aeb0589d8fe457a2b6b0"
+        },
+        {
+          "path": "target.spm",
+          "size": 792289,
+          "sha256": "13cc9fb7021c19589da645e49efe801ac51e9563db22da262156903ddb98cea6"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1690844,
+          "sha256": "a298c9bcefb63d18f091ef18d674a6b78a424b910aa6c0df1698dfbb3fb79252"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 51630494,
+          "sha256": "f0dce998a12ce35d4880d5f6ac153807be88bb50691244e512e9605b2cabd6fe"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 58933640,
+          "sha256": "c8d9338328feecf6b21ca74a075a8fa6484c45b2fece2b96d2cf65c4cc7c31dd"
+        }
+      ],
+      "isImported": false
+    },
+    {
+      "id": "opus-mt-en-uk",
+      "name": "OPUS-MT: English to Ukrainian",
+      "sourceLanguage": "en",
+      "targetLanguage": "uk",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-en-uk",
+      "revision": "e6ca587292984b343fd829b6430ed55858496525",
+      "originalRepository": "Helsinki-NLP/opus-mt-en-uk",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "ebc0566353109870e23f338060577d54803ca5d6eb97f1752d53f7402ab92dfb"
+        },
+        {
+          "path": "source.spm",
+          "size": 808645,
+          "sha256": "4dc9157e60a15b157c2f3d5f892379b03aed111c9fe8ac7cecba5f2aa56379ef"
+        },
+        {
+          "path": "target.spm",
+          "size": 1007605,
+          "sha256": "7abd810b2df512e6fe177f8732f6a0b3107614c84cc52aba20d805b4cb0d7b6b"
+        },
+        {
+          "path": "vocab.json",
+          "size": 2490886,
+          "sha256": "e8b45188b1db6a4e0f960813e1bd493948ab0bc4d57b069ea03e77a78b7567d4"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 51151774,
+          "sha256": "234c3738c258b3b7c913452a4ab6203b1a24f459355af8ef563dd4d94792d087"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 58451180,
+          "sha256": "0892312ea1d359fb749b16deb5005246eb17974bd2b5424344b0e9ae83e0a142"
+        }
+      ],
+      "isImported": false
+    },
+    {
+      "id": "opus-mt-uk-en",
+      "name": "OPUS-MT: Ukrainian to English",
+      "sourceLanguage": "uk",
+      "targetLanguage": "en",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-uk-en",
+      "revision": "b2ad6afa424aaeff8913ff350860b7a7b7c0a607",
+      "originalRepository": "Helsinki-NLP/opus-mt-uk-en",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "40aceb41a0b2d5822100b08cf6b80f13a246e1104ec4bdf0904d62661b75063a"
+        },
+        {
+          "path": "source.spm",
+          "size": 1007605,
+          "sha256": "7abd810b2df512e6fe177f8732f6a0b3107614c84cc52aba20d805b4cb0d7b6b"
+        },
+        {
+          "path": "target.spm",
+          "size": 808645,
+          "sha256": "4dc9157e60a15b157c2f3d5f892379b03aed111c9fe8ac7cecba5f2aa56379ef"
+        },
+        {
+          "path": "vocab.json",
+          "size": 2490886,
+          "sha256": "e8b45188b1db6a4e0f960813e1bd493948ab0bc4d57b069ea03e77a78b7567d4"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 51151774,
+          "sha256": "5e8c4c7e88742efa0a8e013f3897f17e29357d54b8c86a13472669546d6ed561"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 58451180,
+          "sha256": "ffa6d28d5fa0ff4ed930969d9ca4bac2d80ff11172198e93dc6332db49ddb36b"
+        }
+      ],
+      "isImported": false
+    },
+    {
+      "id": "opus-mt-en-id",
+      "name": "OPUS-MT: English to Indonesian",
+      "sourceLanguage": "en",
+      "targetLanguage": "id",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-en-id",
+      "revision": "b3b41f654c2fb3286d007dee1da7b0f47fd27d82",
+      "originalRepository": "Helsinki-NLP/opus-mt-en-id",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "dc133cd3b445e4af3808fb7bfac9a0424611a10da64b94668f6865b28d4214f4"
+        },
+        {
+          "path": "source.spm",
+          "size": 795925,
+          "sha256": "e88300911c2c573ec5526777a1e84bae698d20925b82dcef9c7248bb0e537ed0"
+        },
+        {
+          "path": "target.spm",
+          "size": 800687,
+          "sha256": "2a8fefe71c7f26cb0c6aa1b9f0cc0f8d18006b20fe41c547af7f25b9c8333465"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1366984,
+          "sha256": "cda834905a5d478c54a73abc98cc9155dc58217baa130cdf165411265b760d6b"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 47674781,
+          "sha256": "9bfc9cf0f400f86ec11da24b2f56380fcfabab17fb2dbcf7bb4c1754b7076e24"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 54947023,
+          "sha256": "0a59ebfe85137a21055d9f73d9f83a59487f0cff31db452c7db3b6cdeca8e7c2"
+        }
+      ],
+      "isImported": false
+    },
+    {
+      "id": "opus-mt-id-en",
+      "name": "OPUS-MT: Indonesian to English",
+      "sourceLanguage": "id",
+      "targetLanguage": "en",
+      "backend": "onnx-marian",
+      "author": "Helsinki-NLP (University of Helsinki)",
+      "description": "Compact and fast model, stored with 8-bit weights.",
+      "repository": "Xenova/opus-mt-id-en",
+      "revision": "c38ef36c843b71177da903442835c3c870975fd6",
+      "originalRepository": "Helsinki-NLP/opus-mt-id-en",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, University of Helsinki. Converted to ONNX and quantized by Xenova.",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1376,
+          "sha256": "e8fe07ea417e891275ce8e44588b34148bc04861be03ed8a3287e34e99e91bf6"
+        },
+        {
+          "path": "source.spm",
+          "size": 800687,
+          "sha256": "2a8fefe71c7f26cb0c6aa1b9f0cc0f8d18006b20fe41c547af7f25b9c8333465"
+        },
+        {
+          "path": "target.spm",
+          "size": 795925,
+          "sha256": "e88300911c2c573ec5526777a1e84bae698d20925b82dcef9c7248bb0e537ed0"
+        },
+        {
+          "path": "vocab.json",
+          "size": 1366984,
+          "sha256": "cda834905a5d478c54a73abc98cc9155dc58217baa130cdf165411265b760d6b"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "size": 47674782,
+          "sha256": "c5ab889ecf81e120e53f0f39800c0609d8d77b6c4a32212d73a85e3cfeb66293"
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "size": 54947024,
+          "sha256": "d65eeab370c2873bdf22a7b2b311f0f636aa693b8edd55c60b6b1db8473268dd"
+        }
+      ],
+      "isImported": false
+    }
+  ]
+}

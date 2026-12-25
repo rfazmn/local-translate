@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\LocalTranslate.Core\LocalTranslate.Core.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LocalTranslate.Tests" />
+    <EmbeddedResource Include="..\..\catalog\models.json" LogicalName="catalog.models.json" Link="Catalog\models.json" />
+  </ItemGroup>
+</Project>

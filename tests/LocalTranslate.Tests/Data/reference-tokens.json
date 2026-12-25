@@ -1,0 +1,458 @@
+{
+  "opus-mt-tc-big-en-tr": [
+    {
+      "text": "I know Tom didn't want to eat that.",
+      "ids": [25182, 29976, 50908, 14680, 46, 49045, 54215, 50848, 16619, 50384, 33, 43741]
+    },
+    {
+      "text": "On Sundays, we would get up early and go fishing.",
+      "ids": [37654, 48514, 43740, 14, 54335, 54870, 21589, 52640, 16573, 4138, 22061, 19960, 33, 43741]
+    },
+    {
+      "text": "The quick brown fox jumps over the lazy dog.",
+      "ids": [50392, 41689, 8981, 20475, 28110, 43740, 38502, 50390, 31610, 15422, 33, 43741]
+    },
+    {
+      "text": "Version 2.5 costs $19.99 (about €18).",
+      "ids": [53709, 1135, 12650, 318, 2131, 131, 2252, 90, 52508, 665, 33, 43741]
+    },
+    {
+      "text": "Press Ctrl+C to copy the text, then open https://example.com/docs?id=7.",
+      "ids": [40820, 9559, 49045, 43301, 88, 9558, 50848, 12549, 50390, 50331, 14, 50413, 37889, 24946, 19, 18797, 33, 11783, 32, 15385, 43740, 28, 25369, 0, 1823, 33, 43741]
+    },
+    {
+      "text": "  Extra   spaces\tand tabs  ",
+      "ids": [19050, 47425, 4138, 49058, 43740, 43741]
+    },
+    {
+      "text": "ﬁne ½ ™ full-width ＡＢＣ",
+      "ids": [19862, 314, 52508, 832, 50840, 20706, 11, 54600, 2169, 43741]
+    },
+    {
+      "text": "Emoji 😀 and 漢字 inside",
+      "ids": [17441, 37046, 90, 52508, 4138, 90, 52508, 26628, 43741]
+    },
+    {
+      "text": "naïve café résumé",
+      "ids": [35631, 52508, 53450, 9608, 52508, 41730, 52508, 43740, 52249, 52508, 43741]
+    }
+  ],
+  "opus-mt-tr-en": [
+    {
+      "text": "Merhaba dünya!",
+      "ids": [480, 1493, 12, 0]
+    },
+    {
+      "text": "Tom'un bunu yemek istemediğini biliyorum.",
+      "ids": [217, 4, 285, 234, 1160, 12328, 436, 2, 0]
+    },
+    {
+      "text": "Pazar günleri erkenden kalkıp balık tutmaya giderdik.",
+      "ids": [6209, 9582, 16922, 14395, 4355, 11068, 13880, 106, 2, 0]
+    },
+    {
+      "text": "İstanbul'da ılık bir ağustos akşamıydı; IŞIKLAR yandı.",
+      "ids": [11092, 4, 127, 40422, 14, 10362, 778, 14594, 18007, 923, 173, 7, 3737, 35951, 14762, 20971, 2, 0]
+    },
+    {
+      "text": "Fiyatı 1.250,50 ₺ (KDV dâhil).",
+      "ids": [35722, 618, 2, 1677, 4252, 3, 4252, 125, 59626, 113, 895, 681, 1631, 21016, 121, 2, 0]
+    },
+    {
+      "text": "Emoji 😀 ve 漢字 içeride",
+      "ids": [764, 1641, 1979, 125, 59291, 25, 125, 59117, 59012, 6006, 0]
+    }
+  ],
+  "opus-mt-de-en": [
+    {
+      "text": "Guten Morgen, wie geht es Ihnen?",
+      "ids": [10563, 3993, 2, 107, 652, 65, 373, 31, 0]
+    },
+    {
+      "text": "Die Straßenbahn fährt um 10:30 Uhr – sei pünktlich!",
+      "ids": [55, 31382, 15646, 91, 204, 16, 1008, 1336, 26, 1051, 26673, 68, 0]
+    },
+    {
+      "text": "„Zitat“ mit Umlauten: ÄÖÜ äöü ß",
+      "ids": [47, 605, 32308, 71, 30, 580, 18861, 15, 16, 7696, 6040, 6043, 17, 1258, 2209, 2616, 17, 5192, 0]
+    }
+  ],
+  "opus-mt-en-de": [
+    {
+      "text": "Good morning, how are you?",
+      "ids": [2628, 2973, 2, 406, 48, 41, 31, 0]
+    },
+    {
+      "text": "The meeting starts at 10:30 – don't be late!",
+      "ids": [36, 1594, 8310, 67, 204, 9323, 26, 413, 22, 46, 43, 3499, 68, 0]
+    },
+    {
+      "text": "“Quoted” text with an e-mail: info@example.com",
+      "ids": [47, 7174, 2942, 108, 71, 2183, 33, 39, 322, 13, 1555, 16, 3058, 1934, 1232, 3200, 442, 3, 382, 0]
+    }
+  ],
+  "opus-mt-fr-en": [
+    {
+      "text": "Bonjour, comment allez-vous ?",
+      "ids": [8703, 2, 1027, 5682, 21, 682, 99, 0]
+    },
+    {
+      "text": "L’été dernier, nous sommes allés à la plage…",
+      "ids": [87, 6, 4853, 1327, 2, 116, 1190, 26797, 17, 8, 6471, 110, 0]
+    },
+    {
+      "text": "« Citation » avec des accents : œuvre, naïf, garçon",
+      "ids": [58, 89, 13237, 58, 72, 13, 9057, 9, 78, 755, 2, 81, 4277, 483, 2, 11771, 0]
+    }
+  ],
+  "opus-mt-en-fr": [
+    {
+      "text": "Good morning, how are you?",
+      "ids": [3703, 4104, 2, 541, 52, 55, 54, 0]
+    },
+    {
+      "text": "The meeting starts at 10:30 – don't be late!",
+      "ids": [35, 571, 11939, 71, 187, 6938, 41, 531, 6, 75, 45, 3828, 145, 0]
+    },
+    {
+      "text": "“Quoted” text with an e-mail: info@example.com",
+      "ids": [58, 8406, 2986, 124, 149, 1863, 42, 77, 484, 21, 1874, 37, 4694, 1802, 1312, 63, 22327, 3, 673, 0]
+    }
+  ],
+  "opus-mt-es-en": [
+    {
+      "text": "Buenos días, ¿cómo está usted?",
+      "ids": [4062, 628, 2, 50, 6676, 108, 551, 21, 0]
+    },
+    {
+      "text": "¡Mañana iremos a la montaña con los niños!",
+      "ids": [107, 54598, 25837, 8, 6, 9465, 29, 17, 396, 55, 0]
+    },
+    {
+      "text": "El señor Muñoz vive en Córdoba.",
+      "ids": [54, 1583, 49495, 5875, 12, 30790, 3, 0]
+    }
+  ],
+  "opus-mt-en-es": [
+    {
+      "text": "Good morning, how are you?",
+      "ids": [1922, 2731, 2, 370, 53, 40, 21, 0]
+    },
+    {
+      "text": "The meeting starts at 10:30 – don't be late!",
+      "ids": [42, 554, 9990, 73, 217, 6441, 32, 244, 20, 56, 44, 3205, 55, 0]
+    },
+    {
+      "text": "“Quoted” text with an e-mail: info@example.com",
+      "ids": [52, 14620, 5119, 118, 127, 2054, 41, 76, 129, 30, 2908, 34, 4021, 2307, 2187, 75, 9263, 3, 573, 0]
+    }
+  ],
+  "opus-mt-it-en": [
+    {
+      "text": "Buongiorno, come sta?",
+      "ids": [2665, 5178, 3, 86, 310, 19, 0]
+    },
+    {
+      "text": "L’acqua è fredda, però il caffè è caldo.",
+      "ids": [76, 5, 1843, 32, 15136, 3, 2151, 18, 5282, 32, 7003, 2, 0]
+    },
+    {
+      "text": "Perché non vieni con noi più tardi?",
+      "ids": [1332, 44, 4414, 258, 43, 544, 98, 3771, 19, 0]
+    }
+  ],
+  "opus-mt-en-it": [
+    {
+      "text": "Good morning, how are you?",
+      "ids": [1723, 2601, 3, 453, 55, 29, 19, 0]
+    },
+    {
+      "text": "The meeting starts at 10:30 – don't be late!",
+      "ids": [48, 1606, 7929, 83, 260, 21, 1523, 14, 266, 5, 50, 44, 3144, 49, 0]
+    },
+    {
+      "text": "“Quoted” text with an e-mail: info@example.com",
+      "ids": [47, 16223, 2734, 102, 91, 2373, 41, 95, 10, 28, 1024, 21, 6267, 2133, 44196, 2, 474, 0]
+    }
+  ],
+  "opus-mt-pt-en": [
+    {
+      "text": "Bom dia, como está?",
+      "ids": [8415, 1586, 2, 150, 261, 17, 0]
+    },
+    {
+      "text": "Amanhã vamos à praia com as crianças.",
+      "ids": [61, 622, 381, 4797, 3121, 28, 28265, 151, 48, 7606, 3, 0]
+    },
+    {
+      "text": "A situação não é tão má.",
+      "ids": [61, 8660, 173, 134, 3421, 15999, 3, 0]
+    }
+  ],
+  "opus-mt-en-pt": [
+    {
+      "text": "Good morning, how are you?",
+      "ids": [1797, 2527, 2, 407, 63, 33, 19, 0]
+    },
+    {
+      "text": "The meeting starts at 10:30 – don't be late!",
+      "ids": [46, 748, 11080, 86, 241, 6916, 25, 262, 7, 47, 48, 3069, 84, 0]
+    },
+    {
+      "text": "“Quoted” text with an e-mail: info@example.com",
+      "ids": [58, 10326, 3494, 140, 138, 1798, 44, 90, 36, 15, 2250, 37, 4995, 2891, 1077, 11317, 132, 3, 549, 0]
+    }
+  ],
+  "opus-mt-nl-en": [
+    {
+      "text": "Goedemorgen, hoe gaat het met u?",
+      "ids": [5721, 5921, 3, 376, 341, 13, 34, 93, 17, 0]
+    },
+    {
+      "text": "De reünie begint om 10:30 uur – kom op tijd!",
+      "ids": [49, 407, 12571, 327, 4053, 55, 322, 31, 2090, 787, 20, 1186, 29, 422, 54, 0]
+    },
+    {
+      "text": "Het vijftigste ijsje was het lekkerst.",
+      "ids": [70, 15737, 496, 6687, 291, 46, 13, 17737, 4235, 28, 2, 0]
+    }
+  ],
+  "opus-mt-en-nl": [
+    {
+      "text": "Good morning, how are you?",
+      "ids": [1180, 2036, 3, 381, 56, 23, 17, 0]
+    },
+    {
+      "text": "The meeting starts at 10:30 – don't be late!",
+      "ids": [45, 1581, 8265, 81, 322, 31, 2090, 20, 193, 11, 28, 38, 2220, 54, 0]
+    },
+    {
+      "text": "“Quoted” text with an e-mail: info@example.com",
+      "ids": [64, 17099, 2673, 105, 139, 2222, 43, 90, 378, 21, 1287, 31, 5593, 2188, 45539, 2, 645, 0]
+    }
+  ],
+  "opus-mt-ru-en": [
+    {
+      "text": "Доброе утро, как у вас дела?",
+      "ids": [6666, 30, 8290, 2, 69, 95, 638, 1082, 19, 0]
+    },
+    {
+      "text": "Встреча начнётся в 10:30 — не опаздывайте!",
+      "ids": [24825, 17, 8925, 2617, 93, 6, 215, 38, 3082, 27, 26, 35, 2569, 2768, 100, 222, 4435, 56, 0]
+    },
+    {
+      "text": "Объявление: «Сегодня закрыто».",
+      "ids": [25364, 229, 12683, 38, 71, 678, 30, 6818, 1419, 10510, 70, 479, 0]
+    }
+  ],
+  "opus-mt-en-ru": [
+    {
+      "text": "Good morning, how are you?",
+      "ids": [2013, 3176, 2, 508, 55, 33, 19, 0]
+    },
+    {
+      "text": "The meeting starts at 10:30 – don't be late!",
+      "ids": [32, 305, 17163, 59, 26797, 3082, 27, 303, 18, 45, 36, 3100, 56, 0]
+    },
+    {
+      "text": "“Quoted” text with an e-mail: info@example.com",
+      "ids": [71, 37067, 98, 245, 198, 1701, 37, 77, 1263, 11, 6088, 38, 10, 24502, 4749, 7880, 5714, 2064, 3, 9881, 0]
+    }
+  ],
+  "opus-mt-en-sv": [
+    {
+      "text": "Good morning, how are you?",
+      "ids": [1559, 2279, 3, 317, 52, 33, 21, 0]
+    },
+    {
+      "text": "The meeting starts at 10:30 – don't be late!",
+      "ids": [46, 1290, 8430, 69, 257, 8632, 20, 209, 16, 34, 40, 2778, 62, 0]
+    },
+    {
+      "text": "“Quoted” text with an e-mail: info@example.com",
+      "ids": [48, 14206, 2729, 148, 151, 1170, 44, 73, 380, 23, 3399, 32, 4157, 1694, 52811, 2, 1005, 0]
+    }
+  ],
+  "opus-mt-sv-en": [
+    {
+      "text": "God morgon, hur mår du?",
+      "ids": [365, 2404, 3, 260, 3954, 50, 21, 0]
+    },
+    {
+      "text": "Tåget går kl. 10:30 – kom inte för sent!",
+      "ids": [32948, 106, 481, 2155, 2, 257, 8632, 20, 555, 39, 14, 1346, 62, 0]
+    },
+    {
+      "text": "Räksmörgåsen på ön är väldigt god.",
+      "ids": [573, 18325, 26375, 10571, 6, 43, 27, 7438, 18, 2045, 1415, 2, 0]
+    }
+  ],
+  "opus-mt-en-da": [
+    {
+      "text": "Good morning, how are you?",
+      "ids": [1675, 2626, 3, 383, 57, 38, 23, 0]
+    },
+    {
+      "text": "The meeting starts at 10:30 – don't be late!",
+      "ids": [50, 1424, 10257, 12, 292, 28, 1648, 16, 268, 19, 26, 41, 3005, 58, 0]
+    },
+    {
+      "text": "“Quoted” text with an e-mail: info@example.com",
+      "ids": [48, 14693, 1689, 99, 135, 1825, 47, 82, 370, 21, 1356, 28, 3520, 2707, 46849, 2, 1018, 0]
+    }
+  ],
+  "opus-mt-da-en": [
+    {
+      "text": "Godmorgen, hvordan har du det?",
+      "ids": [284, 2011, 1049, 3, 723, 45, 53, 27, 23, 0]
+    },
+    {
+      "text": "Toget kører kl. 10:30 – kom ikke for sent!",
+      "ids": [344, 1983, 4544, 1041, 2, 292, 28, 1648, 16, 578, 39, 8, 1472, 58, 0]
+    },
+    {
+      "text": "Rødgrød med fløde på Ærø.",
+      "ids": [18909, 212, 11381, 32, 21476, 30, 9920, 3798, 2, 0]
+    }
+  ],
+  "opus-mt-en-fi": [
+    {
+      "text": "Good morning, how are you?",
+      "ids": [860, 1613, 3, 265, 37, 21, 13, 0]
+    },
+    {
+      "text": "The meeting starts at 10:30 – don't be late!",
+      "ids": [33, 1395, 9416, 57, 248, 16529, 10, 117, 8, 19, 28, 2143, 35, 0]
+    },
+    {
+      "text": "“Quoted” text with an e-mail: info@example.com",
+      "ids": [34, 23923, 2513, 150, 187, 2128, 31, 66, 518, 20, 3692, 22, 8586, 2455, 56954, 2, 1756, 0]
+    }
+  ],
+  "opus-mt-fi-en": [
+    {
+      "text": "Hyvää huomenta, mitä kuuluu?",
+      "ids": [3200, 26995, 3, 195, 1326, 12, 0]
+    },
+    {
+      "text": "Juna lähtee klo 10:30 – älä myöhästy!",
+      "ids": [32747, 5095, 4696, 7706, 1755, 8, 3676, 16146, 31, 0]
+    },
+    {
+      "text": "Yöjuna Jyväskylään on myöhässä.",
+      "ids": [22529, 29763, 31971, 380, 7, 10331, 2, 0]
+    }
+  ],
+  "opus-mt-en-cs": [
+    {
+      "text": "Good morning, how are you?",
+      "ids": [770, 1651, 3, 356, 63, 15, 9, 0]
+    },
+    {
+      "text": "The meeting starts at 10:30 – don't be late!",
+      "ids": [62, 2432, 8443, 97, 2569, 1365, 10, 133, 7, 24, 44, 1919, 22, 0]
+    },
+    {
+      "text": "“Quoted” text with an e-mail: info@example.com",
+      "ids": [49, 16692, 953, 95, 201, 2097, 48, 122, 412, 29, 1085, 27, 4544, 3212, 51983, 2, 1164, 0]
+    }
+  ],
+  "opus-mt-cs-en": [
+    {
+      "text": "Dobré ráno, jak se máte?",
+      "ids": [4947, 1977, 3, 212, 14, 961, 9, 0]
+    },
+    {
+      "text": "Vlak odjíždí v 10:30 – přijďte včas!",
+      "ids": [55, 7597, 124, 851, 301, 1167, 20, 2569, 1365, 10, 233, 173, 1818, 9721, 22, 0]
+    },
+    {
+      "text": "„Příliš žluťoučký kůň úpěl ďábelské ódy.“",
+      "ids": [49, 14296, 144, 66, 2471, 544, 530, 96, 198, 3781, 46, 155, 525, 45639, 149, 17889, 951, 16, 13620, 18, 208, 0]
+    }
+  ],
+  "opus-mt-en-hu": [
+    {
+      "text": "Good morning, how are you?",
+      "ids": [799, 1579, 3, 326, 53, 19, 6, 0]
+    },
+    {
+      "text": "The meeting starts at 10:30 – don't be late!",
+      "ids": [45, 2175, 9545, 88, 10984, 1523, 9, 110, 7, 13, 33, 2084, 17, 0]
+    },
+    {
+      "text": "“Quoted” text with an e-mail: info@example.com",
+      "ids": [43, 12417, 154, 70, 141, 3096, 42, 103, 193, 20, 1051, 28, 6382, 1812, 45334, 2, 1362, 0]
+    }
+  ],
+  "opus-mt-hu-en": [
+    {
+      "text": "Jó reggelt, hogy van?",
+      "ids": [505, 6021, 3, 24, 57, 6, 0]
+    },
+    {
+      "text": "A vonat 10:30-kor indul – ne késs el!",
+      "ids": [22, 7258, 305, 28, 13432, 713, 3336, 9, 316, 5209, 8, 69, 17, 0]
+    },
+    {
+      "text": "„Árvíztűrő tükörfúrógép”",
+      "ids": [43, 5694, 348, 8454, 45986, 15378, 20096, 17299, 141, 0]
+    }
+  ],
+  "opus-mt-en-uk": [
+    {
+      "text": "Good morning, how are you?",
+      "ids": [1261, 1555, 2, 190, 39, 18, 9, 0]
+    },
+    {
+      "text": "The meeting starts at 10:30 – don't be late!",
+      "ids": [49, 1993, 5770, 84, 1542, 5135, 10, 196, 7, 38, 32, 1970, 27, 0]
+    },
+    {
+      "text": "“Quoted” text with an e-mail: info@example.com",
+      "ids": [5, 41360, 4670, 215, 235, 1097, 35, 96, 2203, 63, 8880, 25, 2934, 904, 54340, 3, 6723, 0]
+    }
+  ],
+  "opus-mt-uk-en": [
+    {
+      "text": "Доброго ранку, як справи?",
+      "ids": [10602, 5086, 2, 56, 1214, 9, 0]
+    },
+    {
+      "text": "Потяг відправляється о 10:30 — не запізнюйтеся!",
+      "ids": [333, 5127, 11860, 22645, 326, 1542, 5135, 10, 17, 27343, 8809, 27, 0]
+    },
+    {
+      "text": "Об’єднання «Їжак і ґава».",
+      "ids": [897, 7, 10763, 5, 10520, 2357, 449, 19, 8893, 31, 836, 235, 3, 0]
+    }
+  ],
+  "opus-mt-en-id": [
+    {
+      "text": "Good morning, how are you?",
+      "ids": [514, 977, 3, 244, 56, 10, 4, 0]
+    },
+    {
+      "text": "The meeting starts at 10:30 – don't be late!",
+      "ids": [88, 1979, 5678, 114, 36145, 8, 89, 5, 21, 46, 1294, 13, 0]
+    },
+    {
+      "text": "“Quoted” text with an e-mail: info@example.com",
+      "ids": [28, 4055, 535, 452, 2396, 246, 3823, 59, 157, 1580, 14, 4866, 84, 8336, 10642, 4066, 960, 8634, 2, 5139, 0]
+    }
+  ],
+  "opus-mt-id-en": [
+    {
+      "text": "Selamat pagi, apa kabar?",
+      "ids": [708, 941, 3, 61, 1094, 4, 0]
+    },
+    {
+      "text": "Kereta berangkat pukul 10.30 – jangan terlambat!",
+      "ids": [12981, 2854, 3532, 704, 2, 5592, 8, 448, 1846, 13, 0]
+    },
+    {
+      "text": "Anak-anak bermain di taman kota.",
+      "ids": [1163, 14, 712, 1125, 19, 4267, 587, 2, 0]
+    }
+  ]
+}

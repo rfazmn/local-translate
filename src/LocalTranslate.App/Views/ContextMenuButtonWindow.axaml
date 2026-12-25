@@ -1,0 +1,23 @@
+<v:OverlayWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:v="using:LocalTranslate.App.Views"
+                 x:Class="LocalTranslate.App.Views.ContextMenuButtonWindow"
+                 Title="Local Translate button"
+                 SizeToContent="WidthAndHeight"
+                 WindowDecorations="None"
+                 TransparencyLevelHint="Transparent"
+                 Background="Transparent"
+                 CanResize="False"
+                 Topmost="True"
+                 ShowInTaskbar="False"
+                 ShowActivated="False"
+                 Focusable="False">
+  <Border Classes="overlay" CornerRadius="10" Padding="3">
+    <Button Name="TranslateButton" Click="OnTranslate" Focusable="False" Background="Transparent" Padding="12,7" AutomationProperties.Name="{v:Text 'Translate'}">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <v:StrokeIcon Data="{StaticResource TranslateIcon}" Foreground="{DynamicResource AccentTextBrush}" />
+        <TextBlock Text="{v:Text 'Translate'}" FontWeight="SemiBold" />
+      </StackPanel>
+    </Button>
+  </Border>
+</v:OverlayWindow>

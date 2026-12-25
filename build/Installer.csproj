@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageDownload Include="Tools.InnoSetup" Version="[7.1.1]" />
+  </ItemGroup>
+</Project>

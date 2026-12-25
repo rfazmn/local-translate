@@ -1,0 +1,517 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="using:LocalTranslate.App.Views"
+        xmlns:vm="using:LocalTranslate.App.ViewModels"
+        x:Class="LocalTranslate.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Local Translate"
+        Width="960" Height="640" MinWidth="560" MinHeight="420"
+        WindowStartupLocation="CenterScreen">
+  <Window.Resources>
+    <ItemsPanelTemplate x:Key="CardList">
+      <StackPanel Spacing="10" />
+    </ItemsPanelTemplate>
+    <DataTemplate x:Key="ModelCard" x:DataType="vm:ModelItemViewModel">
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <StackPanel Spacing="3">
+              <TextBlock Text="{Binding Languages}" Classes="heading" />
+              <TextBlock Text="{Binding Name}" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding Description}" Classes="muted" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Top">
+              <Button Content="{Binding StartLabel}" Classes="accent" Command="{Binding AskConsentCommand}" IsVisible="{Binding CanStart}" AutomationProperties.HelpText="{Binding Languages}" />
+              <Button Content="{v:Text 'Discard'}" Command="{Binding DiscardCommand}" IsVisible="{Binding CanDiscard}" AutomationProperties.HelpText="{Binding Languages}" />
+              <Button Content="{v:Text 'Pause'}" Command="{Binding AcceptAndInstallCancelCommand}" IsVisible="{Binding IsWorking}" AutomationProperties.HelpText="{Binding Languages}" />
+              <Button Content="{v:Text 'Use this model'}" Command="{Binding UseCommand}" IsVisible="{Binding CanUse}" AutomationProperties.HelpText="{Binding Languages}" />
+              <Button Content="{v:Text 'Remove'}" Classes="quiet" Command="{Binding AskRemovalCommand}" IsVisible="{Binding CanRemove}" AutomationProperties.HelpText="{Binding Languages}" />
+            </StackPanel>
+          </Grid>
+
+          <ProgressBar Value="{Binding Progress}" Maximum="1" IsVisible="{Binding IsWorking}" />
+          <TextBlock Text="{Binding Status}" TextWrapping="Wrap" FontWeight="SemiBold" IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+          <Border Classes="notice" IsVisible="{Binding IsAskingConsent}">
+            <StackPanel Spacing="10">
+              <TextBlock Text="{Binding ConsentText}" TextWrapping="Wrap" />
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <Button Content="{v:Text 'Accept license and download'}" Classes="accent" Command="{Binding AcceptAndInstallCommand}" />
+                <Button Content="{v:Text 'Cancel'}" Classes="quiet" Command="{Binding DeclineConsentCommand}" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="notice" IsVisible="{Binding IsAskingRemoval}">
+            <StackPanel Spacing="10">
+              <TextBlock Text="{Binding RemovalText}" TextWrapping="Wrap" />
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <Button Content="{v:Text 'Remove model'}" Classes="accent" Command="{Binding RemoveCommand}" />
+                <Button Content="{v:Text 'Keep'}" Classes="quiet" Command="{Binding KeepModelCommand}" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <WrapPanel>
+            <TextBlock Text="{Binding SizeText}" Classes="muted" VerticalAlignment="Center" Margin="0,0,14,0" />
+            <TextBlock Text="{Binding LicenseLabel}" Classes="muted" IsVisible="{Binding IsImported}" VerticalAlignment="Center" />
+            <HyperlinkButton Content="{Binding LicenseLabel}" NavigateUri="{Binding LicenseUrl}" IsVisible="{Binding !IsImported}" Padding="0,2" Margin="0,0,14,0" />
+            <HyperlinkButton Content="{v:Text 'Source'}" NavigateUri="{Binding SourceUrl}" IsVisible="{Binding !IsImported}" Padding="0,2" AutomationProperties.HelpText="{Binding Languages}" />
+          </WrapPanel>
+          <TextBlock Text="{Binding Attribution}" IsVisible="{Binding !IsImported}" Classes="muted" FontSize="12" />
+        </StackPanel>
+      </Border>
+    </DataTemplate>
+  </Window.Resources>
+
+  <Window.Styles>
+    <Style Selector="Window.compact ScrollViewer#PART_Rail">
+      <Setter Property="Width" Value="64" />
+    </Style>
+    <Style Selector="Window.compact TabItem /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Window.compact TabItem">
+      <Setter Property="ToolTip.Tip" Value="{Binding $self.Header}" />
+      <Setter Property="ToolTip.Placement" Value="Right" />
+    </Style>
+    <Style Selector="Border.pane:focus-within">
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+  </Window.Styles>
+
+  <TabControl Theme="{StaticResource Rail}" SelectedIndex="{Binding SelectedTab}">
+
+    <TabItem Header="{v:Text 'Translate'}" AutomationProperties.Name="{v:Text 'Translate'}">
+      <TabItem.Icon>
+        <v:StrokeIcon Data="{StaticResource TranslateIcon}" />
+      </TabItem.Icon>
+      <DockPanel Margin="12,16,16,16">
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Shortcuts.UsageHint}" Classes="muted" FontSize="12" Margin="6,12,6,0" />
+        <Grid DataContext="{Binding Translation}" RowDefinitions="*,Auto,Auto">
+          <Grid ColumnDefinitions="*,Auto,*">
+            <Border Classes="pane">
+              <Grid RowDefinitions="34,*,Auto">
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Classes="icon" Command="{Binding ClearCommand}" IsVisible="{Binding HasInput}" ToolTip.Tip="{v:Text 'Clear'}" AutomationProperties.Name="{v:Text 'Clear'}">
+                    <v:StrokeIcon Data="{StaticResource CloseIcon}" />
+                  </Button>
+                  <ComboBox Classes="quiet" ItemsSource="{Binding SourceOptions}" SelectedItem="{Binding Source}" HorizontalAlignment="Left" VerticalAlignment="Center" AutomationProperties.Name="{v:Text 'Source language'}" />
+                </DockPanel>
+                <TextBox Grid.Row="1" Name="Input" Classes="quiet" Text="{Binding InputText}" PlaceholderText="{v:Text 'Type or paste text. It is translated while you type.'}" AcceptsReturn="True" TextWrapping="Wrap"
+                         MaxLength="20000" VerticalContentAlignment="Top" FontSize="16" LineHeight="24" Padding="12,8" AutomationProperties.Name="{v:Text 'Text to translate'}" />
+                <DockPanel Grid.Row="2" LastChildFill="False" MinHeight="34">
+                  <ContentControl DockPanel.Dock="Right" Content="{Binding ReadSource}" />
+                </DockPanel>
+              </Grid>
+            </Border>
+
+            <Button Grid.Column="1" Classes="icon" Command="{Binding SwapCommand}" VerticalAlignment="Top" Margin="4,7,4,0" ToolTip.Tip="{v:Text 'Swap languages'}" AutomationProperties.Name="{v:Text 'Swap languages'}">
+              <v:StrokeIcon Data="{StaticResource SwapIcon}" />
+            </Button>
+
+            <Border Grid.Column="2" Classes="pane">
+              <Grid RowDefinitions="34,*,Auto">
+                <ComboBox Classes="quiet" ItemsSource="{Binding TargetOptions}" SelectedItem="{Binding Target}" HorizontalAlignment="Left" VerticalAlignment="Center" AutomationProperties.Name="{v:Text 'Target language'}" />
+                <TextBox Grid.Row="1" Classes="quiet" Text="{Binding OutputText, Mode=OneWay}" PlaceholderText="{v:Text 'Translation'}" IsReadOnly="True" TextWrapping="Wrap"
+                         VerticalContentAlignment="Top" FontSize="16" LineHeight="24" Padding="12,8" AutomationProperties.Name="{v:Text 'Translation'}" />
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="4" MinHeight="34">
+                  <ContentControl Content="{Binding ReadTranslation}" />
+                  <Button Classes="accent" Content="{Binding CopyLabel}" Click="OnCopyTranslation" IsVisible="{Binding HasOutput}" VerticalAlignment="Center" />
+                </StackPanel>
+              </Grid>
+            </Border>
+          </Grid>
+
+          <Border Grid.Row="1" Classes="card" Margin="0,10,0,0" IsVisible="{Binding HasMeanings}">
+            <StackPanel Spacing="6">
+              <TextBlock Text="{Binding MeaningsTitle}" Classes="heading" />
+              <ScrollViewer MaxHeight="170">
+                <ItemsControl ItemsSource="{Binding Meanings}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:MeaningItem">
+                      <Grid ColumnDefinitions="40,170,*" ColumnSpacing="10">
+                        <TextBlock Text="{Binding Dots}" Classes="muted" FontSize="10" VerticalAlignment="Center" ToolTip.Tip="{Binding Frequency}" AutomationProperties.Name="{Binding Frequency}" />
+                        <HyperlinkButton Grid.Column="1" Content="{Binding Text}" Command="{Binding ChooseCommand}" Padding="0,3" ToolTip.Tip="{v:Text 'Use this translation'}" />
+                        <TextBlock Grid.Column="2" Text="{Binding SameAs}" Classes="muted" VerticalAlignment="Center" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </StackPanel>
+          </Border>
+
+          <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="6,8,0,0" MinHeight="34">
+            <TextBlock Text="{Binding Status}" Classes="muted" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Classes="accent" Content="{v:Text 'Get the model'}" Command="{Binding OpenModelsCommand}" IsVisible="{Binding NeedsModel}" />
+            <Button Grid.Column="2" Content="{v:Text 'Always translate like this'}" Command="{Binding RememberCommand}" IsVisible="{Binding CanRemember}" ToolTip.Tip="{v:Text 'Add this to My words, where you can change it'}" />
+          </Grid>
+        </Grid>
+      </DockPanel>
+    </TabItem>
+
+    <TabItem Header="{v:Text 'History'}" AutomationProperties.Name="{v:Text 'History'}">
+      <TabItem.Icon>
+        <v:StrokeIcon Data="{StaticResource HistoryIcon}" />
+      </TabItem.Icon>
+      <ScrollViewer DataContext="{Binding History}">
+        <StackPanel Classes="page">
+          <TextBlock Text="{v:Text 'History'}" Classes="title" />
+          <Border Classes="card">
+            <StackPanel Spacing="4">
+              <CheckBox Theme="{StaticResource Switch}" Content="{v:Text 'Keep a history of my translations'}" IsChecked="{Binding IsKept}" />
+              <TextBlock Text="{v:Text 'The texts are saved on this computer only, without a password. Turning this off keeps what is already listed. The oldest ones are deleted after 1,000 translations.'}" Classes="muted" Margin="0,0,56,0" />
+            </StackPanel>
+          </Border>
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" IsVisible="{Binding HasEntries}">
+            <TextBox Text="{Binding Query}" PlaceholderText="{v:Text 'Search'}" MaxLength="200" AutomationProperties.Name="{v:Text 'Search the history'}" />
+            <Button Grid.Column="1" Content="{v:Text 'Delete all…'}" Command="{Binding AskToClearCommand}" />
+          </Grid>
+          <Border Classes="notice" IsVisible="{Binding IsConfirming}">
+            <StackPanel Spacing="10">
+              <TextBlock Text="{v:Text 'Delete the whole history? This cannot be undone.'}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <Button Content="{v:Text 'Delete all'}" Classes="accent" Command="{Binding ClearCommand}" />
+                <Button Content="{v:Text 'Keep'}" Classes="quiet" Command="{Binding KeepAllCommand}" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <TextBlock Text="{Binding Summary}" Classes="muted" IsVisible="{Binding Summary, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          <ItemsControl ItemsSource="{Binding Items}" ItemsPanel="{StaticResource CardList}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:HistoryItem">
+                <Border Classes="card" Padding="16,12,10,12">
+                  <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="2">
+                    <StackPanel Spacing="4" Margin="0,0,10,0">
+                      <TextBlock Text="{Binding Text}" Classes="muted" MaxLines="3" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Text="{Binding Translation}" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" FontSize="15" />
+                      <TextBlock Text="{Binding Details}" Classes="muted" FontSize="12" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Classes="icon" Command="{Binding OpenCommand}" VerticalAlignment="Top" ToolTip.Tip="{v:Text 'Open'}" AutomationProperties.Name="{v:Text 'Open'}" AutomationProperties.HelpText="{Binding Text}">
+                      <v:StrokeIcon Data="{StaticResource OpenIcon}" />
+                    </Button>
+                    <Button Grid.Column="2" Classes="icon" Click="OnCopyEntry" VerticalAlignment="Top" ToolTip.Tip="{v:Text 'Copy'}" AutomationProperties.Name="{v:Text 'Copy'}" AutomationProperties.HelpText="{Binding Text}">
+                      <v:StrokeIcon Data="{StaticResource CopyIcon}" />
+                    </Button>
+                    <Button Grid.Column="3" Classes="icon" Command="{Binding RemoveCommand}" VerticalAlignment="Top" ToolTip.Tip="{v:Text 'Remove'}" AutomationProperties.Name="{v:Text 'Remove'}" AutomationProperties.HelpText="{Binding Text}">
+                      <v:StrokeIcon Data="{StaticResource RemoveIcon}" />
+                    </Button>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button Content="{v:Text 'Show more'}" Command="{Binding ShowMoreCommand}" IsVisible="{Binding HasMore}" />
+        </StackPanel>
+      </ScrollViewer>
+    </TabItem>
+
+    <TabItem Header="{v:Text 'Models'}" AutomationProperties.Name="{v:Text 'Models'}">
+      <TabItem.Icon>
+        <v:StrokeIcon Data="{StaticResource ModelsIcon}" />
+      </TabItem.Icon>
+      <ScrollViewer DataContext="{Binding Models}">
+        <StackPanel Classes="page" Spacing="24">
+          <StackPanel Spacing="4">
+            <TextBlock Text="{v:Text 'Models'}" Classes="title" />
+            <TextBlock Text="{Binding Summary}" Classes="muted" />
+          </StackPanel>
+
+          <StackPanel Spacing="10">
+            <TextBlock Text="{v:Text 'Your languages'}" Classes="heading" />
+            <StackPanel DataContext="{Binding Settings}" Orientation="Horizontal" Spacing="10">
+              <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding HomeLanguage}" Width="180" AutomationProperties.Name="{v:Text 'Your language'}" />
+              <TextBlock Text="↔" Classes="muted" VerticalAlignment="Center" />
+              <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding OtherLanguage}" Width="180" AutomationProperties.Name="{v:Text 'Other language'}" />
+            </StackPanel>
+            <TextBlock Text="{Binding NeededText}" Classes="muted" />
+            <ItemsControl ItemsSource="{Binding NeededModels}" ItemTemplate="{StaticResource ModelCard}" ItemsPanel="{StaticResource CardList}" />
+          </StackPanel>
+
+          <StackPanel Spacing="10">
+            <TextBlock Text="{v:Text 'Your own models'}" Classes="heading" />
+            <TextBlock Text="{v:Text 'Add another model from huggingface.co or from a folder. It must be a Marian model, such as OPUS-MT, in 8-bit ONNX format.'}" Classes="muted" />
+            <ItemsControl ItemsSource="{Binding OwnModels}" ItemTemplate="{StaticResource ModelCard}" ItemsPanel="{StaticResource CardList}" />
+            <WrapPanel IsVisible="{Binding Import.CanChoose}">
+              <Button Content="{v:Text 'Add from Hugging Face…'}" Command="{Binding Download.OpenCommand}" IsVisible="{Binding !Download.IsOpen}" Margin="0,0,8,0" />
+              <Button Content="{v:Text 'Add from disk…'}" Click="OnAddFromDisk" IsVisible="{Binding !Download.IsOpen}" />
+            </WrapPanel>
+            <Border Classes="card" DataContext="{Binding Download}" IsVisible="{Binding IsOpen}">
+              <StackPanel Spacing="12">
+                <TextBlock Text="{v:Text 'Add a model from huggingface.co'}" Classes="heading" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                  <TextBox Text="{Binding Name}" PlaceholderText="{v:Text 'Name or link, such as Xenova/opus-mt-en-sv'}" MaxLength="300" IsEnabled="{Binding CanEdit}" AutomationProperties.Name="{v:Text 'Name or link of the model'}" />
+                  <Button Grid.Column="1" Content="{v:Text 'Find'}" Command="{Binding FindCommand}" IsDefault="True" />
+                </Grid>
+                <TextBlock Text="{Binding FoundText}" IsVisible="{Binding HasFound}" TextWrapping="Wrap" FontWeight="SemiBold" />
+                <TextBlock Text="{v:Text 'Local Translate does not check the license or the quality of these models. After the download you see a test translation before anything is added.'}" Classes="muted" />
+                <ProgressBar Value="{Binding Progress}" Maximum="1" IsVisible="{Binding IsDownloading}" />
+                <TextBlock Text="{Binding Status}" TextWrapping="Wrap" IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <Button Content="{v:Text 'Download'}" Classes="accent" Command="{Binding DownloadCommand}" IsVisible="{Binding HasFound}" />
+                  <Button Content="{v:Text 'Cancel'}" Classes="quiet" Command="{Binding CancelCommand}" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <StackPanel DataContext="{Binding Import}" Spacing="10">
+              <Border Classes="card" IsVisible="{Binding IsOpen}">
+                <StackPanel Spacing="12">
+                  <StackPanel Spacing="3">
+                    <TextBlock Text="{v:Text 'Test and add this model'}" Classes="heading" />
+                    <TextBlock Text="{Binding FolderText}" Classes="muted" FontSize="12" />
+                  </StackPanel>
+                  <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8" IsEnabled="{Binding CanEdit}">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="140" />
+                      <ColumnDefinition Width="*" MaxWidth="340" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{v:Text 'Name'}" VerticalAlignment="Center" />
+                    <TextBox Grid.Column="1" Text="{Binding Name}" MaxLength="80" AutomationProperties.Name="{v:Text 'Name of the model'}" />
+                    <TextBlock Grid.Row="1" Text="{v:Text 'Translates from'}" VerticalAlignment="Center" />
+                    <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Sources}" SelectedItem="{Binding Source}" PlaceholderText="{v:Text 'Choose a language'}" HorizontalAlignment="Stretch" AutomationProperties.Name="{v:Text 'Translates from'}" />
+                    <TextBlock Grid.Row="2" Text="{v:Text 'Translates into'}" VerticalAlignment="Center" />
+                    <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding Targets}" SelectedItem="{Binding Target}" PlaceholderText="{v:Text 'Choose a language'}" HorizontalAlignment="Stretch" AutomationProperties.Name="{v:Text 'Translates into'}" />
+                    <TextBlock Grid.Row="3" Text="{v:Text 'Variant'}" VerticalAlignment="Center" IsVisible="{Binding HasMarkers}" />
+                    <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding Markers}" SelectedItem="{Binding Marker}" IsVisible="{Binding HasMarkers}" HorizontalAlignment="Stretch" AutomationProperties.Name="{v:Text 'Variant of the language'}" />
+                  </Grid>
+                  <TextBlock Text="{Binding LicenseText}" TextWrapping="Wrap" />
+                  <TextBlock Text="{v:Text 'Local Translate does not check the license or the quality of your own models. Make sure that you may use this one.'}" Classes="muted" />
+                  <Border Classes="notice" IsVisible="{Binding HasResult}">
+                    <StackPanel Spacing="6">
+                      <TextBlock Text="{Binding SampleText}" Classes="muted" />
+                      <TextBlock Text="{Binding ResultText}" TextWrapping="Wrap" FontSize="15" />
+                      <TextBlock Text="{Binding Warning}" TextWrapping="Wrap" FontWeight="SemiBold" IsVisible="{Binding Warning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    </StackPanel>
+                  </Border>
+                  <ProgressBar Value="{Binding Progress}" Maximum="1" IsVisible="{Binding IsWorking}" />
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <Button Content="{v:Text 'Add model'}" Classes="accent" Command="{Binding AddCommand}" IsVisible="{Binding HasResult}" />
+                    <Button Content="{v:Text 'Test model'}" Command="{Binding TestCommand}" />
+                    <Button Content="{v:Text 'Cancel'}" Classes="quiet" Command="{Binding CancelCommand}" />
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+              <TextBlock Text="{Binding Status}" TextWrapping="Wrap" IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+          </StackPanel>
+
+          <StackPanel Spacing="10">
+            <TextBlock Text="{v:Text 'More languages'}" Classes="heading" />
+            <TextBlock Text="{v:Text 'With models for several languages, the app recognizes which one a text is in and uses the right model.'}" Classes="muted" />
+            <ItemsControl ItemsSource="{Binding OtherModels}" ItemTemplate="{StaticResource ModelCard}" ItemsPanel="{StaticResource CardList}" />
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </TabItem>
+
+    <TabItem Header="{v:Text 'My words'}" AutomationProperties.Name="{v:Text 'My words'}">
+      <TabItem.Icon>
+        <v:StrokeIcon Data="{StaticResource WordsIcon}" />
+      </TabItem.Icon>
+      <ScrollViewer DataContext="{Binding Words}">
+        <StackPanel Classes="page">
+          <StackPanel Spacing="4">
+            <TextBlock Text="{v:Text 'My words'}" Classes="title" />
+            <TextBlock Text="{v:Text 'Names and terms that are always translated your way, in both directions. The ending of a word may still change to fit the sentence.'}" Classes="muted" />
+          </StackPanel>
+          <Border Classes="card">
+            <StackPanel Spacing="12">
+              <Grid ColumnDefinitions="*,Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="8">
+                <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding FirstLanguage}" HorizontalAlignment="Stretch" AutomationProperties.Name="{v:Text 'Language of the word'}" />
+                <ComboBox Grid.Column="2" ItemsSource="{Binding Languages}" SelectedItem="{Binding SecondLanguage}" HorizontalAlignment="Stretch" AutomationProperties.Name="{v:Text 'Language of the translation'}" />
+                <TextBox Grid.Row="1" Text="{Binding First}" PlaceholderText="{v:Text 'Word or phrase'}" MaxLength="100" AutomationProperties.Name="{v:Text 'Word or phrase'}" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="↔" Classes="muted" VerticalAlignment="Center" />
+                <TextBox Grid.Row="1" Grid.Column="2" Text="{Binding Second}" PlaceholderText="{v:Text 'Your translation'}" MaxLength="100" AutomationProperties.Name="{v:Text 'Your translation'}" />
+              </Grid>
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <Button Content="{Binding SaveLabel}" Classes="accent" Command="{Binding SaveCommand}" IsDefault="True" />
+                <Button Content="{v:Text 'Cancel'}" Classes="quiet" Command="{Binding CancelCommand}" IsVisible="{Binding IsEditing}" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <TextBlock Text="{v:Text 'No words yet. You can also translate a word on the Translate page and choose “Always translate like this”.'}" Classes="muted" IsVisible="{Binding IsEmpty}" />
+          <ItemsControl ItemsSource="{Binding Items}" ItemsPanel="{StaticResource CardList}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:WordItem">
+                <Border Classes="card" Padding="16,10,10,10">
+                  <Grid ColumnDefinitions="*,Auto,*,Auto,Auto" ColumnSpacing="10">
+                    <StackPanel Spacing="2">
+                      <TextBlock Text="{Binding First}" TextWrapping="Wrap" FontSize="15" />
+                      <TextBlock Text="{Binding FirstLanguage}" Classes="muted" FontSize="12" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="↔" Classes="muted" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="2" Spacing="2">
+                      <TextBlock Text="{Binding Second}" TextWrapping="Wrap" FontSize="15" />
+                      <TextBlock Text="{Binding SecondLanguage}" Classes="muted" FontSize="12" />
+                    </StackPanel>
+                    <Button Grid.Column="3" Classes="icon" Command="{Binding EditCommand}" ToolTip.Tip="{v:Text 'Edit'}" AutomationProperties.Name="{v:Text 'Edit'}" AutomationProperties.HelpText="{Binding First}">
+                      <v:StrokeIcon Data="{StaticResource EditIcon}" />
+                    </Button>
+                    <Button Grid.Column="4" Classes="icon" Command="{Binding RemoveCommand}" ToolTip.Tip="{v:Text 'Remove'}" AutomationProperties.Name="{v:Text 'Remove'}" AutomationProperties.HelpText="{Binding First}">
+                      <v:StrokeIcon Data="{StaticResource RemoveIcon}" />
+                    </Button>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </ScrollViewer>
+    </TabItem>
+
+    <TabItem Header="{v:Text 'Shortcuts'}" AutomationProperties.Name="{v:Text 'Shortcuts'}" Margin="0,16,0,0">
+      <TabItem.Icon>
+        <v:StrokeIcon Data="{StaticResource ShortcutsIcon}" />
+      </TabItem.Icon>
+      <ScrollViewer DataContext="{Binding Shortcuts}">
+        <StackPanel Classes="page">
+          <StackPanel Spacing="4">
+            <TextBlock Text="{v:Text 'Shortcuts'}" Classes="title" />
+            <TextBlock Text="{v:Text 'These work in every app while Local Translate runs. Click a combination, then press the new keys.'}" Classes="muted" />
+          </StackPanel>
+          <ItemsControl ItemsSource="{Binding Items}" ItemsPanel="{StaticResource CardList}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ShortcutViewModel">
+                <Border Classes="card">
+                  <Grid ColumnDefinitions="*,Auto,84" ColumnSpacing="8">
+                    <StackPanel Spacing="3" Margin="0,0,8,0">
+                      <TextBlock Text="{Binding Title}" Classes="heading" />
+                      <TextBlock Text="{Binding Description}" Classes="muted" />
+                      <TextBlock Text="{Binding Message}" IsVisible="{Binding HasMessage}" TextWrapping="Wrap" Margin="0,4,0,0" AutomationProperties.LiveSetting="Polite" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Command="{Binding $parent[ItemsControl].((vm:ShortcutsViewModel)DataContext).CaptureCommand}" CommandParameter="{Binding}"
+                            MinWidth="150" MinHeight="40" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" VerticalAlignment="Top" ToolTip.Tip="{v:Text 'Change this shortcut'}"
+                            AutomationProperties.Name="{Binding Display}" AutomationProperties.HelpText="{Binding Title}">
+                      <Panel>
+                        <TextBlock Text="{Binding Display}" IsVisible="{Binding !HasKeys}" />
+                        <ItemsControl ItemsSource="{Binding Keys}" IsVisible="{Binding HasKeys}">
+                          <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                              <StackPanel Orientation="Horizontal" Spacing="4" />
+                            </ItemsPanelTemplate>
+                          </ItemsControl.ItemsPanel>
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                              <Border Classes="key">
+                                <TextBlock Text="{Binding}" />
+                              </Border>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </Panel>
+                    </Button>
+                    <Button Grid.Column="2" Classes="quiet" Content="{v:Text 'Turn off'}" Command="{Binding $parent[ItemsControl].((vm:ShortcutsViewModel)DataContext).TurnOffCommand}" CommandParameter="{Binding}"
+                            MinHeight="40" VerticalContentAlignment="Center" IsVisible="{Binding CanTurnOff}" VerticalAlignment="Top" AutomationProperties.HelpText="{Binding Title}" />
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button Content="{v:Text 'Reset all to default'}" Command="{Binding ResetCommand}" />
+        </StackPanel>
+      </ScrollViewer>
+    </TabItem>
+
+    <TabItem Header="{v:Text 'Settings'}" AutomationProperties.Name="{v:Text 'Settings'}">
+      <TabItem.Icon>
+        <v:StrokeIcon Data="{StaticResource SettingsIcon}" />
+      </TabItem.Icon>
+      <ScrollViewer DataContext="{Binding Settings}">
+        <StackPanel Classes="page">
+          <TextBlock Text="{v:Text 'Settings'}" Classes="title" />
+
+          <Border Classes="card">
+            <StackPanel Spacing="12">
+              <StackPanel Spacing="4">
+                <TextBlock Text="{v:Text 'Languages'}" Classes="heading" />
+                <TextBlock Text="{v:Text 'Selected text is translated into your language. Text that is already in your language goes to the other one.'}" Classes="muted" />
+              </StackPanel>
+              <Grid ColumnDefinitions="*,220" RowDefinitions="Auto,Auto" RowSpacing="8">
+                <TextBlock Text="{v:Text 'Your language'}" VerticalAlignment="Center" />
+                <ComboBox Grid.Column="1" ItemsSource="{Binding Languages}" SelectedItem="{Binding HomeLanguage}" HorizontalAlignment="Stretch" AutomationProperties.Name="{v:Text 'Your language'}" />
+                <TextBlock Grid.Row="1" Text="{v:Text 'Other language'}" VerticalAlignment="Center" />
+                <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Languages}" SelectedItem="{Binding OtherLanguage}" HorizontalAlignment="Stretch" AutomationProperties.Name="{v:Text 'Other language'}" />
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card">
+            <StackPanel Spacing="4">
+              <TextBlock Text="{v:Text 'Right-click'}" Classes="heading" Margin="0,0,0,6" />
+              <CheckBox Theme="{StaticResource Switch}" Content="{v:Text 'Show a Translate button when I right-click selected text'}" IsChecked="{Binding ShowContextMenuButton}" />
+              <TextBlock Text="{v:Text 'Each time a right-click menu opens, Local Translate checks whether text is selected. The text itself is read only when you choose Translate.'}" Classes="muted" Margin="0,0,56,0" />
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card">
+            <StackPanel Spacing="4">
+              <TextBlock Text="{v:Text 'Background'}" Classes="heading" Margin="0,0,0,6" />
+              <CheckBox Theme="{StaticResource Switch}" Content="{v:Text 'Start with Windows'}" IsChecked="{Binding StartWithWindows}" Margin="-10,-6,-10,6" />
+              <CheckBox Theme="{StaticResource Switch}" Content="{v:Text 'Use the clipboard when an app does not share its selection'}" IsChecked="{Binding UseClipboardFallback}" />
+              <TextBlock Text="{v:Text 'Sends Ctrl+C to the app, then puts your old clipboard contents back.'}" Classes="muted" Margin="0,0,56,12" />
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                <StackPanel Spacing="4" VerticalAlignment="Center">
+                  <TextBlock Text="{v:Text 'Free the memory of the model'}" TextWrapping="Wrap" />
+                  <TextBlock Text="{v:Text 'After this many minutes without use. 0 means never.'}" Classes="muted" />
+                </StackPanel>
+                <NumericUpDown Grid.Column="1" Value="{Binding UnloadAfterMinutes}" Minimum="0" Maximum="1440" Increment="1" FormatString="0" Width="130" VerticalAlignment="Center" AutomationProperties.Name="{v:Text 'Minutes until the model is unloaded'}">
+                  <NumericUpDown.Styles>
+                    <Style Selector="NumericUpDown /template/ TextBox#PART_TextBox">
+                      <Setter Property="AutomationProperties.Name" Value="{v:Text 'Minutes until the model is unloaded'}" />
+                    </Style>
+                  </NumericUpDown.Styles>
+                </NumericUpDown>
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card">
+            <StackPanel Spacing="12">
+              <StackPanel Spacing="4">
+                <TextBlock Text="{v:Text 'Text on the screen'}" Classes="heading" />
+                <TextBlock Text="{Binding ReadableLanguages}" Classes="muted" />
+              </StackPanel>
+              <Button Content="{v:Text 'Open the Windows language settings'}" Command="{Binding OpenLanguageSettingsCommand}" />
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card">
+            <StackPanel Spacing="12">
+              <Grid ColumnDefinitions="*,220">
+                <TextBlock Text="{v:Text 'Language of the app'}" Classes="heading" VerticalAlignment="Center" />
+                <ComboBox Grid.Column="1" ItemsSource="{Binding AppLanguages}" SelectedItem="{Binding AppLanguage}" HorizontalAlignment="Stretch" AutomationProperties.Name="{v:Text 'Language of the app'}" />
+              </Grid>
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" IsVisible="{Binding NeedsRestart}">
+                <TextBlock Text="{v:Text 'Local Translate needs a restart to change its language.'}" TextWrapping="Wrap" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                <Button Grid.Column="1" Classes="accent" Content="{v:Text 'Restart now'}" Command="{Binding RestartCommand}" />
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </TabItem>
+
+    <TabItem Header="{v:Text 'About'}" AutomationProperties.Name="{v:Text 'About'}">
+      <TabItem.Icon>
+        <v:StrokeIcon Data="{StaticResource AboutIcon}" />
+      </TabItem.Icon>
+      <ScrollViewer DataContext="{Binding About}">
+        <StackPanel Classes="page">
+          <StackPanel Spacing="4">
+            <TextBlock Text="Local Translate" Classes="title" />
+            <TextBlock Text="{Binding VersionText}" Classes="muted" />
+          </StackPanel>
+          <Border Classes="card">
+            <StackPanel Spacing="12">
+              <TextBlock Text="{v:Text 'Open-source offline translator (MIT license). Your text never leaves this computer. The internet is used only to look up and download models.'}" TextWrapping="Wrap" />
+              <TextBlock Text="{v:Text 'Built with Avalonia, ONNX Runtime, Microsoft.ML.Tokenizers and the .NET Community Toolkit (all MIT). Models come from the OPUS-MT project; the Models page shows each license. See THIRD_PARTY_NOTICES.md.'}" Classes="muted" />
+            </StackPanel>
+          </Border>
+          <TextBlock Text="{Binding DataFolderText}" Classes="muted" />
+          <Button Content="{v:Text 'Open data folder'}" Command="{Binding OpenDataFolderCommand}" />
+        </StackPanel>
+      </ScrollViewer>
+    </TabItem>
+  </TabControl>
+</Window>

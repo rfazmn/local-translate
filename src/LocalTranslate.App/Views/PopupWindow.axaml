@@ -1,0 +1,66 @@
+<v:OverlayWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:v="using:LocalTranslate.App.Views"
+                 xmlns:vm="using:LocalTranslate.App.ViewModels"
+                 x:Class="LocalTranslate.App.Views.PopupWindow"
+                 x:DataType="vm:PopupViewModel"
+                 Title="Local Translate popup"
+                 SizeToContent="WidthAndHeight"
+                 MaxWidth="500" MaxHeight="460"
+                 WindowDecorations="None"
+                 TransparencyLevelHint="Transparent"
+                 Background="Transparent"
+                 CanResize="False"
+                 Topmost="True"
+                 ShowInTaskbar="False"
+                 ShowActivated="False"
+                 Focusable="False">
+  <v:OverlayWindow.Styles>
+    <Style Selector="Button, ScrollViewer">
+      <Setter Property="Focusable" Value="False" />
+    </Style>
+  </v:OverlayWindow.Styles>
+  <Border Classes="overlay" Margin="10" MinWidth="300" Padding="16,8,8,12" BoxShadow="{DynamicResource OverlayShadow}">
+    <Grid RowDefinitions="Auto,*,Auto,Auto,Auto">
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto">
+        <Panel VerticalAlignment="Center">
+          <TextBlock Text="{Binding Direction}" Classes="muted" FontSize="12" />
+          <TextBlock Text="Local Translate" Classes="muted" FontSize="12" IsVisible="{Binding Direction, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+        </Panel>
+        <Button Grid.Column="1" Classes="icon" Command="{Binding SwapCommand}" IsVisible="{Binding CanSwap}" Margin="2,0,0,0"
+                ToolTip.Tip="{v:Text 'Swap languages'}" AutomationProperties.Name="{v:Text 'Swap languages'}">
+          <v:StrokeIcon Data="{StaticResource SwapIcon}" Width="16" Height="16" />
+        </Button>
+        <Button Grid.Column="3" Classes="icon" Command="{Binding OpenInAppCommand}" IsVisible="{Binding CanOpen}"
+                ToolTip.Tip="{v:Text 'Open in app'}" AutomationProperties.Name="{v:Text 'Open in app'}">
+          <v:StrokeIcon Data="{StaticResource OpenIcon}" Width="16" Height="16" />
+        </Button>
+        <Button Grid.Column="4" Classes="icon" Command="{Binding CloseCommand}"
+                ToolTip.Tip="{v:Text 'Close (Esc)'}" AutomationProperties.Name="{v:Text 'Close'}">
+          <v:StrokeIcon Data="{StaticResource CloseIcon}" Width="16" Height="16" />
+        </Button>
+      </Grid>
+
+      <Panel Grid.Row="1" Margin="0,4,2,0">
+        <StackPanel IsVisible="{Binding IsBusy}" Spacing="10" Margin="0,2,6,6">
+          <TextBlock Text="{Binding BusyText}" Classes="muted" />
+          <ProgressBar IsIndeterminate="{Binding IsBusy}" />
+        </StackPanel>
+        <ScrollViewer IsVisible="{Binding HasTranslation}">
+          <TextBlock Name="Translation" Text="{Binding TranslatedText}" TextWrapping="Wrap" FontSize="16" LineHeight="24" Margin="0,0,12,0" />
+        </ScrollViewer>
+        <TextBlock Text="{Binding Problem}" IsVisible="{Binding HasProblem}" TextWrapping="Wrap" MaxWidth="380" LineHeight="20" HorizontalAlignment="Left" Margin="0,0,6,4" />
+      </Panel>
+
+      <TextBlock Grid.Row="2" Text="{Binding Meanings}" IsVisible="{Binding HasMeanings}" Classes="muted" Margin="0,4,8,0" />
+      <TextBlock Grid.Row="3" Text="{Binding Notice}" IsVisible="{Binding HasNotice}" Classes="muted" Margin="0,8,8,0" />
+
+      <DockPanel Grid.Row="4" LastChildFill="False" Margin="0,12,4,0" IsVisible="{Binding HasActions}">
+        <Button Name="CopyButton" Classes="accent" Content="{Binding CopyLabel}" IsVisible="{Binding HasTranslation}" Click="OnCopy" Margin="0,0,8,0" />
+        <Button Content="{v:Text 'Replace'}" Command="{Binding ReplaceCommand}" IsVisible="{Binding CanReplace}" ToolTip.Tip="{v:Text 'Replace the selected text with this translation'}" />
+        <Button Classes="accent" Content="{v:Text 'Get the model'}" Command="{Binding OpenInAppCommand}" IsVisible="{Binding NeedsModel}" />
+        <ContentControl DockPanel.Dock="Right" Content="{Binding ReadAloud}" />
+      </DockPanel>
+    </Grid>
+  </Border>
+</v:OverlayWindow>

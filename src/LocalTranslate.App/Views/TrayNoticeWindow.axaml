@@ -1,0 +1,28 @@
+<v:OverlayWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:v="using:LocalTranslate.App.Views"
+                 xmlns:vm="using:LocalTranslate.App.ViewModels"
+                 x:Class="LocalTranslate.App.Views.TrayNoticeWindow"
+                 x:DataType="vm:ShortcutsViewModel"
+                 Title="Local Translate notice"
+                 SizeToContent="WidthAndHeight"
+                 MaxWidth="400"
+                 WindowDecorations="None"
+                 TransparencyLevelHint="Transparent"
+                 Background="Transparent"
+                 CanResize="False"
+                 Topmost="True"
+                 ShowInTaskbar="False"
+                 ShowActivated="False"
+                 Focusable="False">
+  <Border Classes="overlay" Margin="10" Padding="18,16" BoxShadow="{DynamicResource OverlayShadow}">
+    <StackPanel Spacing="8">
+      <TextBlock Text="{v:Text 'Local Translate runs in the tray'}" Classes="heading" />
+      <TextBlock Text="{Binding UsageHint}" Classes="muted" LineHeight="20" />
+      <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
+        <Button Content="OK" Classes="accent" Click="OnClose" Focusable="False" />
+        <Button Content="{v:Text 'Settings'}" Classes="quiet" Click="OnOpenSettings" Focusable="False" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</v:OverlayWindow>
