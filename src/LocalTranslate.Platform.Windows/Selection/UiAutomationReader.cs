@@ -13,6 +13,8 @@ internal sealed class UiAutomationReader
     private const int MaxParents = 6;
     private const string ChromiumClassPrefix = "Chrome_";
     private const string VisualStudioEditorClass = "WpfTextView";
+    private const string ChromiumFramework = "Chrome";
+    private const string ChromiumPdfViewer = "chrome-extension://mhjfbmdgcfjbbpaeojofohoefgiehjai/";
 
     private readonly Lazy<IUIAutomation2> _automation = new(() =>
     {
@@ -38,12 +40,14 @@ internal sealed class UiAutomationReader
             }
 
             var className = element.CurrentClassName.ToString() ?? "";
+            var isInPdfViewer = IsInPdfViewer(element);
             var selection = new UiAutomationSelection
             {
                 IsEmbeddedTerminal = IsEmbeddedTerminal(className),
                 IsFocusKnown = !IsOuterChromiumWindow(className),
                 HasLineNumbers = className == VisualStudioEditorClass,
-                IsReadOnly = IsReadOnlyValue(element),
+                IsInPdfViewer = isInPdfViewer,
+                IsReadOnly = isInPdfViewer || IsReadOnlyValue(element),
             };
             var walker = _automation.Value.ControlViewWalker;
             for (var depth = 0; element is not null && depth < MaxParents; depth++)
@@ -223,6 +227,29 @@ internal sealed class UiAutomationReader
             {
                 return true;
             }
+        }
+
+        return false;
+    }
+
+    private bool IsInPdfViewer(IUIAutomationElement focused)
+    {
+        if (focused.CurrentFrameworkId.ToString() != ChromiumFramework)
+        {
+            return false;
+        }
+
+        IUIAutomationElement? element = focused;
+        for (var depth = 0; element is not null && depth < MaxParents; depth++)
+        {
+            if (element.CurrentControlType == UIA_CONTROLTYPE_ID.UIA_DocumentControlTypeId
+                && element.GetCurrentPattern(UIA_PATTERN_ID.UIA_ValuePatternId) is IUIAutomationValuePattern value
+                && value.CurrentValue.ToString()?.StartsWith(ChromiumPdfViewer, StringComparison.Ordinal) == true)
+            {
+                return true;
+            }
+
+            element = _automation.Value.ControlViewWalker.GetParentElement(element);
         }
 
         return false;

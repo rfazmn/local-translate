@@ -39,7 +39,7 @@ public sealed class WindowsSelectionReader(MessageThread messages, ISettingsStor
 
         var isTerminal = target.IsTerminal || selection.IsEmbeddedTerminal || (target.MayHostTerminal && !selection.IsFocusKnown);
         var useClipboard = settings.Current.UseClipboardFallback;
-        if (selection.HasText && !(selection.HasLineNumbers && useClipboard))
+        if (selection.HasText && (selection.IsExact || !useClipboard))
         {
             return FromUiAutomation();
         }
@@ -55,7 +55,7 @@ public sealed class WindowsSelectionReader(MessageThread messages, ISettingsStor
         }
 
         var (status, text) = await _clipboard.ReadAsync(target, cancellationToken).ConfigureAwait(false);
-        if (status != SelectionStatus.Success && selection.HasText)
+        if (status != SelectionStatus.Success && selection.HasText && !selection.IsInPdfViewer)
         {
             return FromUiAutomation();
         }

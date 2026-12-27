@@ -39,6 +39,10 @@ The popup says why and still shows the translation, so you can copy it:
 
 If the result is wrong, press Ctrl+Z in the app, or select the translation and press the hotkey again: the exact original comes back. Emoji inside a sentence move to its end, and formatting such as bold is lost. If the hotkey does nothing, see [above](#the-hotkey-does-nothing).
 
+## Letters are missing at the start of a text from a PDF
+
+Edge and Chrome can report other text than the marked one. Since version 0.1.1, PDFs are read by copying instead. Keep "Use the clipboard" on in Settings. PDFs that do not allow copying can be read from the screen with Win+Alt+S.
+
 ## The text is an image
 
 Text in pictures, videos and scanned PDFs cannot be selected. Press Win+Alt+S and draw a box around it instead.

@@ -12,6 +12,8 @@ internal sealed record UiAutomationSelection
     public bool IsEmbeddedTerminal { get; init; }
     public bool IsFocusKnown { get; init; }
     public bool HasLineNumbers { get; init; }
+    public bool IsInPdfViewer { get; init; }
     public bool IsReadOnly { get; init; }
+    public bool IsExact => !HasLineNumbers && !IsInPdfViewer;
     public bool HasText => !string.IsNullOrWhiteSpace(Text);
 }
