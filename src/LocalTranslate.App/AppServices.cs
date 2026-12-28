@@ -7,8 +7,10 @@ using LocalTranslate.Core.Screen;
 using LocalTranslate.Core.Selection;
 using LocalTranslate.Core.Settings;
 using LocalTranslate.Core.Translation;
+using LocalTranslate.Core.Voices;
 using LocalTranslate.Core.Words;
 using LocalTranslate.Engines.Onnx;
+using LocalTranslate.Engines.Voices;
 using LocalTranslate.Infrastructure.Logging;
 using LocalTranslate.Infrastructure.Models;
 using LocalTranslate.Infrastructure.Storage;
@@ -40,6 +42,8 @@ public sealed class AppServices : IDisposable
         Catalog = new EmbeddedModelCatalog();
         var store = new InstalledModelStore(Paths, Loggers.CreateLogger<InstalledModelStore>());
         Installed = store;
+        var voices = new InstalledModelStore(Paths.Voices, Loggers.CreateLogger<InstalledModelStore>());
+        InstalledVoices = voices;
         _http = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
         _http.DefaultRequestHeaders.UserAgent.ParseAdd("LocalTranslate");
         Translator = new TranslationService(store, Settings, [new OnnxMarianEngineFactory()], Loggers.CreateLogger<TranslationService>(), words: Words);
@@ -59,7 +63,8 @@ public sealed class AppServices : IDisposable
         ScreenCapture = new ScreenCapture();
         TextRecognizer = new WindowsTextRecognizer();
         ScreenText = new ScreenTextReader(TextRecognizer, Settings);
-        Speaker = new SingleVoiceSpeaker(new WindowsSpeaker());
+        Voices = new VoiceSpeaker(voices, new WindowsSoundPlayer(), Settings, [new KittenVoiceEngineFactory()], Loggers.CreateLogger<VoiceSpeaker>());
+        VoiceInstaller = new ModelInstaller(_http, Paths, voices, Loggers.CreateLogger<ModelInstaller>()) { BeforeReplace = Voices.UnloadAsync };
         PopupDismissal = new PopupDismissal();
         Startup = new StartupRegistration(Environment.ProcessPath!);
     }
@@ -71,7 +76,9 @@ public sealed class AppServices : IDisposable
     public IHistory History { get; }
     public IModelCatalog Catalog { get; }
     public IInstalledModels Installed { get; }
+    public IInstalledModels InstalledVoices { get; }
     public IModelInstaller Installer { get; }
+    public IModelInstaller VoiceInstaller { get; }
     public IModelImporter Importer { get; }
     public IModelHub Hub { get; }
     public TranslationService Translator { get; }
@@ -83,7 +90,7 @@ public sealed class AppServices : IDisposable
     public IScreenCapture ScreenCapture { get; }
     public ITextRecognizer TextRecognizer { get; }
     public ScreenTextReader ScreenText { get; }
-    public ISpeaker Speaker { get; }
+    public VoiceSpeaker Voices { get; }
     public IPopupDismissal PopupDismissal { get; }
     public IStartupRegistration Startup { get; }
 
@@ -92,6 +99,7 @@ public sealed class AppServices : IDisposable
         Hotkeys.Dispose();
         ContextMenu.Dispose();
         _messages.Dispose();
+        Voices.Dispose();
         Translator.Dispose();
         _history.Dispose();
         _http.Dispose();

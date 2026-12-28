@@ -58,7 +58,7 @@ public sealed class ModelInstaller(HttpClient http, AppPaths paths, InstalledMod
         var manifest = new InstalledModelManifest(model, consent, DateTimeOffset.UtcNow, usedSince);
         InstalledModelStore.WriteManifest(staging, manifest);
 
-        var target = Path.Combine(paths.Models, model.Id);
+        var target = Path.Combine(store.Folder, model.Id);
         if (Directory.Exists(target))
         {
             await BeforeReplace().ConfigureAwait(false);
@@ -82,7 +82,7 @@ public sealed class ModelInstaller(HttpClient http, AppPaths paths, InstalledMod
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
 
         var partial = path + FileDownloader.PartialSuffix;
-        if (await TryCopyInstalledAsync(model, file, partial, meter, cancellationToken).ConfigureAwait(false))
+        if (await TryCopyInstalledAsync(file, partial, meter, cancellationToken).ConfigureAwait(false))
         {
             File.Move(partial, path, overwrite: true);
             return;
@@ -92,10 +92,10 @@ public sealed class ModelInstaller(HttpClient http, AppPaths paths, InstalledMod
         await downloader.DownloadAsync(model.DownloadUrl(file), file.Path, file.Size, path, meter, cancellationToken).ConfigureAwait(false);
     }
 
-    private async Task<bool> TryCopyInstalledAsync(CatalogModel model, ModelFile file, string partial, ProgressMeter meter, CancellationToken cancellationToken)
+    private async Task<bool> TryCopyInstalledAsync(ModelFile file, string partial, ProgressMeter meter, CancellationToken cancellationToken)
     {
-        var installed = store.GetAll().FirstOrDefault(m => m.Info.Id == model.Id);
-        if (installed is null || !installed.Info.Files.Contains(file)
+        var installed = store.GetAll().FirstOrDefault(m => m.Info.Files.Contains(file));
+        if (installed is null
             || await FileDownloader.HashAsync(installed.FilePath(file.Path), cancellationToken).ConfigureAwait(false) != file.Sha256)
         {
             return false;
@@ -109,7 +109,7 @@ public sealed class ModelInstaller(HttpClient http, AppPaths paths, InstalledMod
 
     private void MoveIntoPlace(string staging, string target)
     {
-        Directory.CreateDirectory(paths.Models);
+        Directory.CreateDirectory(store.Folder);
         string? previous = null;
         if (Directory.Exists(target))
         {

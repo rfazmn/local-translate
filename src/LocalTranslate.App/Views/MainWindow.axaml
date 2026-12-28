@@ -11,16 +11,69 @@
     <ItemsPanelTemplate x:Key="CardList">
       <StackPanel Spacing="10" />
     </ItemsPanelTemplate>
+    <DataTemplate x:Key="DownloadQuestions" x:DataType="vm:DownloadItemViewModel">
+      <Border Classes="notice">
+        <Panel>
+          <StackPanel Spacing="10" IsVisible="{Binding IsAskingConsent}">
+            <TextBlock Text="{Binding ConsentText}" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Button Content="{v:Text 'Accept license and download'}" Classes="accent" Command="{Binding AcceptAndInstallCommand}" />
+              <Button Content="{v:Text 'Cancel'}" Classes="quiet" Command="{Binding DeclineConsentCommand}" />
+            </StackPanel>
+          </StackPanel>
+          <StackPanel Spacing="10" IsVisible="{Binding IsAskingRemoval}">
+            <TextBlock Text="{Binding RemovalText}" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Button Content="{Binding RemoveLabel}" Classes="accent" Command="{Binding RemoveCommand}" />
+              <Button Content="{v:Text 'Keep'}" Classes="quiet" Command="{Binding KeepCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </Panel>
+      </Border>
+    </DataTemplate>
+    <DataTemplate x:Key="VoiceBlock" x:DataType="vm:VoiceItemViewModel">
+      <StackPanel Spacing="4">
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <v:StrokeIcon Data="{StaticResource ListenIcon}" VerticalAlignment="Center" />
+          <TextBlock Text="{Binding Title}" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Text="{Binding Name}" Classes="muted" />
+        <TextBlock Text="{Binding Description}" Classes="muted" IsVisible="{Binding !IsInstalled}" />
+        <ProgressBar Value="{Binding Progress}" Maximum="1" IsVisible="{Binding IsWorking}" />
+        <TextBlock Text="{Binding Status}" TextWrapping="Wrap" FontWeight="SemiBold" IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <WrapPanel>
+          <TextBlock Text="{Binding SizeText}" Classes="muted" VerticalAlignment="Center" Margin="0,0,10,0" />
+          <HyperlinkButton Content="{Binding LicenseLabel}" NavigateUri="{Binding LicenseUrl}" Padding="0,2" Margin="0,0,10,0" AutomationProperties.HelpText="{Binding Title}" />
+          <HyperlinkButton Content="{v:Text 'Source'}" NavigateUri="{Binding SourceUrl}" Padding="0,2" AutomationProperties.HelpText="{Binding Title}" />
+        </WrapPanel>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <Button Content="{Binding StartLabel}" Command="{Binding AskConsentCommand}" IsVisible="{Binding CanStart}" AutomationProperties.HelpText="{Binding Title}" />
+          <Button Content="{v:Text 'Discard'}" Command="{Binding DiscardCommand}" IsVisible="{Binding CanDiscard}" AutomationProperties.HelpText="{Binding Title}" />
+          <Button Content="{v:Text 'Pause'}" Command="{Binding AcceptAndInstallCancelCommand}" IsVisible="{Binding IsWorking}" AutomationProperties.HelpText="{Binding Title}" />
+          <Button Content="{v:Text 'Remove'}" Classes="quiet" Margin="-12,0,0,0" Command="{Binding AskRemovalCommand}" IsVisible="{Binding CanRemove}" AutomationProperties.HelpText="{Binding Title}" />
+        </StackPanel>
+      </StackPanel>
+    </DataTemplate>
     <DataTemplate x:Key="ModelCard" x:DataType="vm:ModelItemViewModel">
       <Border Classes="card">
         <StackPanel Spacing="8">
-          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+          <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12">
             <StackPanel Spacing="3">
               <TextBlock Text="{Binding Languages}" Classes="heading" />
               <TextBlock Text="{Binding Name}" TextWrapping="Wrap" />
               <TextBlock Text="{Binding Description}" Classes="muted" />
+              <TextBlock Text="{Binding Status}" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,5,0,0" IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              <WrapPanel Margin="0,5,0,0">
+                <TextBlock Text="{Binding SizeText}" Classes="muted" VerticalAlignment="Center" Margin="0,0,14,0" />
+                <TextBlock Text="{Binding LicenseLabel}" Classes="muted" IsVisible="{Binding IsImported}" VerticalAlignment="Center" />
+                <HyperlinkButton Content="{Binding LicenseLabel}" NavigateUri="{Binding LicenseUrl}" IsVisible="{Binding !IsImported}" Padding="0,2" Margin="0,0,14,0" />
+                <HyperlinkButton Content="{v:Text 'Source'}" NavigateUri="{Binding SourceUrl}" IsVisible="{Binding !IsImported}" Padding="0,2" AutomationProperties.HelpText="{Binding Languages}" />
+              </WrapPanel>
             </StackPanel>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Top">
+            <Border Classes="voice" IsVisible="{Binding Voice, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <ContentControl Content="{Binding Voice}" ContentTemplate="{StaticResource VoiceBlock}" />
+            </Border>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Top">
               <Button Content="{Binding StartLabel}" Classes="accent" Command="{Binding AskConsentCommand}" IsVisible="{Binding CanStart}" AutomationProperties.HelpText="{Binding Languages}" />
               <Button Content="{v:Text 'Discard'}" Command="{Binding DiscardCommand}" IsVisible="{Binding CanDiscard}" AutomationProperties.HelpText="{Binding Languages}" />
               <Button Content="{v:Text 'Pause'}" Command="{Binding AcceptAndInstallCancelCommand}" IsVisible="{Binding IsWorking}" AutomationProperties.HelpText="{Binding Languages}" />
@@ -30,34 +83,8 @@
           </Grid>
 
           <ProgressBar Value="{Binding Progress}" Maximum="1" IsVisible="{Binding IsWorking}" />
-          <TextBlock Text="{Binding Status}" TextWrapping="Wrap" FontWeight="SemiBold" IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-
-          <Border Classes="notice" IsVisible="{Binding IsAskingConsent}">
-            <StackPanel Spacing="10">
-              <TextBlock Text="{Binding ConsentText}" TextWrapping="Wrap" />
-              <StackPanel Orientation="Horizontal" Spacing="6">
-                <Button Content="{v:Text 'Accept license and download'}" Classes="accent" Command="{Binding AcceptAndInstallCommand}" />
-                <Button Content="{v:Text 'Cancel'}" Classes="quiet" Command="{Binding DeclineConsentCommand}" />
-              </StackPanel>
-            </StackPanel>
-          </Border>
-
-          <Border Classes="notice" IsVisible="{Binding IsAskingRemoval}">
-            <StackPanel Spacing="10">
-              <TextBlock Text="{Binding RemovalText}" TextWrapping="Wrap" />
-              <StackPanel Orientation="Horizontal" Spacing="6">
-                <Button Content="{v:Text 'Remove model'}" Classes="accent" Command="{Binding RemoveCommand}" />
-                <Button Content="{v:Text 'Keep'}" Classes="quiet" Command="{Binding KeepModelCommand}" />
-              </StackPanel>
-            </StackPanel>
-          </Border>
-
-          <WrapPanel>
-            <TextBlock Text="{Binding SizeText}" Classes="muted" VerticalAlignment="Center" Margin="0,0,14,0" />
-            <TextBlock Text="{Binding LicenseLabel}" Classes="muted" IsVisible="{Binding IsImported}" VerticalAlignment="Center" />
-            <HyperlinkButton Content="{Binding LicenseLabel}" NavigateUri="{Binding LicenseUrl}" IsVisible="{Binding !IsImported}" Padding="0,2" Margin="0,0,14,0" />
-            <HyperlinkButton Content="{v:Text 'Source'}" NavigateUri="{Binding SourceUrl}" IsVisible="{Binding !IsImported}" Padding="0,2" AutomationProperties.HelpText="{Binding Languages}" />
-          </WrapPanel>
+          <ContentControl Content="{Binding}" ContentTemplate="{StaticResource DownloadQuestions}" IsVisible="{Binding IsAsking}" />
+          <ContentControl Content="{Binding Voice}" ContentTemplate="{StaticResource DownloadQuestions}" IsVisible="{Binding Voice.IsAsking, FallbackValue=False}" />
           <TextBlock Text="{Binding Attribution}" IsVisible="{Binding !IsImported}" Classes="muted" FontSize="12" />
         </StackPanel>
       </Border>
@@ -74,6 +101,22 @@
     <Style Selector="Window.compact TabItem">
       <Setter Property="ToolTip.Tip" Value="{Binding $self.Header}" />
       <Setter Property="ToolTip.Placement" Value="Right" />
+    </Style>
+    <Style Selector="Border.voice">
+      <Setter Property="Grid.Column" Value="1" />
+      <Setter Property="Width" Value="264" />
+      <Setter Property="Padding" Value="14,0,0,0" />
+      <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+      <Setter Property="BorderThickness" Value="1,0,0,0" />
+    </Style>
+    <Style Selector="Window.narrow Border.voice">
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="3" />
+      <Setter Property="Width" Value="NaN" />
+      <Setter Property="Margin" Value="0,10,0,0" />
+      <Setter Property="Padding" Value="0,10,0,0" />
+      <Setter Property="BorderThickness" Value="0,1,0,0" />
     </Style>
     <Style Selector="Border.pane:focus-within">
       <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
@@ -504,8 +547,8 @@
           </StackPanel>
           <Border Classes="card">
             <StackPanel Spacing="12">
-              <TextBlock Text="{v:Text 'Open-source offline translator (MIT license). Your text never leaves this computer. The internet is used only to look up and download models.'}" TextWrapping="Wrap" />
-              <TextBlock Text="{v:Text 'Built with Avalonia, ONNX Runtime, Microsoft.ML.Tokenizers and the .NET Community Toolkit (all MIT). Models come from the OPUS-MT project; the Models page shows each license. See THIRD_PARTY_NOTICES.md.'}" Classes="muted" />
+              <TextBlock Text="{v:Text 'Open-source offline translator (MIT license). Your text never leaves this computer. The internet is used only to look up and download models and voices.'}" TextWrapping="Wrap" />
+              <TextBlock Text="{v:Text 'Built with Avalonia, ONNX Runtime, Microsoft.ML.Tokenizers and the .NET Community Toolkit (all MIT). Models come from the OPUS-MT project and voices from Kitten TTS; the Models page shows each license. See THIRD_PARTY_NOTICES.md.'}" Classes="muted" />
             </StackPanel>
           </Border>
           <TextBlock Text="{Binding DataFolderText}" Classes="muted" />

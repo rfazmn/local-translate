@@ -69,6 +69,12 @@ They are not part of the app or its source code.
 
 Please cite the OPUS-MT project when you publish work that uses these models: Tiedemann and Thottingal, "OPUS-MT – Building open translation services for the World", EAMT 2020.
 
+## Voices, downloaded only when the user agrees
+
+They are not part of the app or its source code.
+
+- **Kitten TTS 2 Mini**, Apache-2.0. By KittenML. Source: https://huggingface.co/KittenML/kitten-tts-2-mini. The English voice includes a dictionary based on the CMU Pronouncing Dictionary (Copyright 1993-2015 Carnegie Mellon University) and the spelling model `PeterReid/graphemes_to_phonemes_en_us` (Apache-2.0).
+
 ## MIT license text
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:

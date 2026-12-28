@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 using LocalTranslate.Core.Languages;
+using LocalTranslate.Core.Models;
 using LocalTranslate.Core.Settings;
 using LocalTranslate.Core.Words;
 using LocalTranslate.Infrastructure.Models;
@@ -135,6 +136,15 @@ public sealed partial class StorageTests : IDisposable
             pairs.Order(Comparer<LanguagePair>.Create((a, b) => string.CompareOrdinal(a.ToString(), b.ToString()))));
     }
 
+    [Fact]
+    public void Catalog_Voices_SpeakOneKnownLanguageEach()
+    {
+        var voices = new EmbeddedModelCatalog().Voices;
+        Assert.NotEmpty(voices);
+        Assert.All(voices, v => Assert.True(Language.IsKnown(v.TargetLanguage) && v.Pair == LanguagePair.ForVoice(v.TargetLanguage)));
+        Assert.Equal(voices.Count, voices.Select(v => v.TargetLanguage).Distinct().Count());
+    }
+
     [Theory]
     [InlineData("tr-TR", "tr", "en")]
     [InlineData("pt-BR", "pt", "en")]
@@ -151,9 +161,10 @@ public sealed partial class StorageTests : IDisposable
     public void Catalog_EveryEntry_IsPinnedHashedAndOpenlyLicensed()
     {
         string[] allowedLicenses = ["Apache-2.0", "MIT", "CC-BY-4.0"];
-        var models = new EmbeddedModelCatalog().Models;
+        var catalog = new EmbeddedModelCatalog();
+        CatalogModel[] models = [.. catalog.Models, .. catalog.Voices];
         Assert.NotEmpty(models);
-        Assert.Equal(models.Count, models.Select(m => m.Id).Distinct().Count());
+        Assert.Equal(models.Length, models.Select(m => m.Id).Distinct().Count());
         Assert.All(models, m =>
         {
             Assert.Matches(CommitHash(), m.Revision);

@@ -31,8 +31,8 @@ public sealed partial class TranslationViewModel : ObservableObject, IDisposable
         _history = new HistoryRecorder(services.History, services.Settings);
         _openModels = openModels;
         var logger = services.Loggers.CreateLogger<ReadAloudViewModel>();
-        ReadSource = new ReadAloudViewModel(services.Speaker, logger);
-        ReadTranslation = new ReadAloudViewModel(services.Speaker, logger);
+        ReadSource = new ReadAloudViewModel(services.Voices, logger);
+        ReadTranslation = new ReadAloudViewModel(services.Voices, logger);
         SourceOptions = [new SourceOption((Language?)null), .. Language.ByName.Select(l => new SourceOption(l))];
         TargetOptions = Language.ByName;
         Source = SourceOptions[0];
@@ -130,22 +130,22 @@ public sealed partial class TranslationViewModel : ObservableObject, IDisposable
 
     partial void OnInputTextChanged(string value)
     {
-        ReadSource.Offer();
+        ReadSource.Clear();
         Schedule(TypingPause);
     }
 
     partial void OnOutputTextChanged(string value)
     {
         CopyLabel = Texts.Get("Copy");
-        ReadTranslation.Offer((value, Target.Code));
+        ReadTranslation.Offer(value, Target.Code);
     }
 
     private void OfferReading()
     {
         if (_shown is { } pair)
         {
-            ReadSource.Offer((InputText, pair.Source));
-            ReadTranslation.Offer((OutputText, pair.Target));
+            ReadSource.Offer(InputText, pair.Source);
+            ReadTranslation.Offer(OutputText, pair.Target);
         }
     }
 

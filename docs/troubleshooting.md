@@ -81,7 +81,9 @@ If the test shows a strange translation, check the two languages in the form. Mo
 
 ## There is no Listen button
 
-The button with the loudspeaker is missing when Windows has no voice for that language. Add one in the Windows settings under Time & Language > Speech > Add voices, then restart Local Translate. Windows does not offer a voice for every language.
+The button with the loudspeaker needs a voice for the language of the text it would read. In the popup that is the language you translate into. Download the voice on the Models page: it is in the card of the model that translates into that language.
+
+There is no voice for Czech, Danish, Hungarian, Indonesian, Russian and Ukrainian. Since version 0.2.0 the voices of Windows are not used.
 
 ## The first translation is slow
 

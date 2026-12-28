@@ -8,7 +8,7 @@ using LocalTranslate.Core.Translation;
 
 namespace LocalTranslate.App.ViewModels;
 
-public sealed partial class PopupViewModel(TranslationService translator, ReadAloudViewModel readAloud, HistoryRecorder history, ISettingsStore settings) : ObservableObject
+public sealed partial class PopupViewModel(TranslationService translator, ReadAloudViewModel readAloud, HistoryRecorder history) : ObservableObject
 {
     private const int MeaningsShown = 3;
 
@@ -101,20 +101,7 @@ public sealed partial class PopupViewModel(TranslationService translator, ReadAl
         Direction = TranslationResult.Describe(pair);
         TranslatedText = text;
         IsBusy = false;
-        OfferReading(pair);
-    }
-
-    private void OfferReading(LanguagePair pair)
-    {
-        var (source, translation) = ((SourceText, pair.Source), (TranslatedText, pair.Target));
-        if (pair.Target == settings.Current.HomeLanguage)
-        {
-            readAloud.Offer(source, translation);
-        }
-        else
-        {
-            readAloud.Offer(translation, source);
-        }
+        readAloud.Offer(text, pair.Target);
     }
 
     public void ShowNotice(string message)
@@ -135,7 +122,7 @@ public sealed partial class PopupViewModel(TranslationService translator, ReadAl
         Notice = "";
         Meanings = "";
         TranslatedText = "";
-        readAloud.Offer();
+        readAloud.Clear();
         CopyLabel = Texts.Get("Copy");
         try
         {
@@ -145,7 +132,7 @@ public sealed partial class PopupViewModel(TranslationService translator, ReadAl
             Direction = result.Direction;
             IsBusy = false;
             history.Record(SourceText, result.Text, direction);
-            OfferReading(direction);
+            readAloud.Offer(result.Text, direction.Target);
         }
         catch (TranslationException e) when (!cancellationToken.IsCancellationRequested)
         {
@@ -196,7 +183,7 @@ public sealed partial class PopupViewModel(TranslationService translator, ReadAl
 
     private void Reset()
     {
-        readAloud.Offer();
+        readAloud.Clear();
         SourceText = TranslatedText = Problem = Notice = Meanings = Direction = "";
         IsReplaceable = false;
         BusyText = TranslatingText;

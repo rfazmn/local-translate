@@ -28,8 +28,8 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
 
 [CustomMessages]
-en.DeleteData=Do you also want to delete your downloaded models, settings, history and words?%n%nChoose No if you may install Local Translate again.
-tr.DeleteData=İndirdiğiniz modeller, ayarlarınız, geçmişiniz ve kelimeleriniz de silinsin mi?%n%nLocal Translate uygulamasını yeniden kurabilirseniz Hayır'ı seçin.
+en.DeleteData=Do you also want to delete your downloaded models and voices, settings, history and words?%n%nChoose No if you may install Local Translate again.
+tr.DeleteData=İndirdiğiniz modeller ve sesler, ayarlarınız, geçmişiniz ve kelimeleriniz de silinsin mi?%n%nLocal Translate uygulamasını yeniden kurabilirseniz Hayır'ı seçin.
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked

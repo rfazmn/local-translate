@@ -83,6 +83,32 @@ public sealed class ModelInstallerTests : IDisposable
     }
 
     [Fact]
+    public async Task InstallAsync_FileOfAnotherModel_IsCopiedInsteadOfDownloaded()
+    {
+        await Install();
+        _server.Requests.Clear();
+        byte[] own = [4, 5, 6];
+        _server.Files["own.bin"] = own;
+        var other = Fake.Model("en", "de", ("onnx/weights.onnx", _large), ("own.bin", own));
+        var installed = await Installer.InstallAsync(other, LicenseConsent.For(other), null, TestContext.Current.CancellationToken);
+
+        Assert.EndsWith("own.bin", Assert.Single(_server.Requests).Url, StringComparison.Ordinal);
+        Assert.Equal(_large, await File.ReadAllBytesAsync(installed.FilePath("onnx/weights.onnx"), TestContext.Current.CancellationToken));
+        Assert.Equal(2, _store.GetAll().Count);
+    }
+
+    [Fact]
+    public async Task InstallAsync_StoreForVoices_KeepsThemApartFromModels()
+    {
+        var voices = new InstalledModelStore(_paths.Voices, NullLogger<InstalledModelStore>.Instance);
+        var installer = new ModelInstaller(new HttpClient(_server), _paths, voices, NullLogger<ModelInstaller>.Instance);
+        var installed = await installer.InstallAsync(_model, LicenseConsent.For(_model), null, TestContext.Current.CancellationToken);
+        Assert.StartsWith(_paths.Voices, installed.Directory, StringComparison.Ordinal);
+        Assert.Single(voices.GetAll());
+        Assert.Empty(_store.GetAll());
+    }
+
+    [Fact]
     public async Task InstallAsync_Update_KeepsTheChoiceBetweenModels()
     {
         var before = (await Install()).Manifest.UsedSince;

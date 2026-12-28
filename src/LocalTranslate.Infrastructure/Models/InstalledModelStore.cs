@@ -6,14 +6,20 @@ using Microsoft.Extensions.Logging;
 
 namespace LocalTranslate.Infrastructure.Models;
 
-public sealed class InstalledModelStore(AppPaths paths, ILogger<InstalledModelStore> logger) : IInstalledModels
+public sealed class InstalledModelStore(string folder, ILogger<InstalledModelStore> logger) : IInstalledModels
 {
     internal const string ManifestName = "installed.json";
 
     private readonly Lock _lock = new();
     private IReadOnlyList<InstalledModel>? _models;
 
+    public InstalledModelStore(AppPaths paths, ILogger<InstalledModelStore> logger) : this(paths.Models, logger)
+    {
+    }
+
     public event EventHandler? Changed;
+
+    internal string Folder => folder;
 
     public IReadOnlyList<InstalledModel> GetAll()
     {
@@ -49,9 +55,9 @@ public sealed class InstalledModelStore(AppPaths paths, ILogger<InstalledModelSt
         Directory.Delete(model.Directory, recursive: true);
     }
 
-    internal static void WriteManifest(string folder, InstalledModelManifest manifest)
+    internal static void WriteManifest(string directory, InstalledModelManifest manifest)
     {
-        var path = Path.Combine(folder, ManifestName);
+        var path = Path.Combine(directory, ManifestName);
         var temporary = path + ".tmp";
         File.WriteAllText(temporary, JsonSerializer.Serialize(manifest, InfrastructureJsonContext.Default.InstalledModelManifest));
         File.Move(temporary, path, overwrite: true);
@@ -70,12 +76,12 @@ public sealed class InstalledModelStore(AppPaths paths, ILogger<InstalledModelSt
     private List<InstalledModel> Scan()
     {
         var models = new List<InstalledModel>();
-        if (!Directory.Exists(paths.Models))
+        if (!Directory.Exists(folder))
         {
             return models;
         }
 
-        foreach (var directory in Directory.EnumerateDirectories(paths.Models))
+        foreach (var directory in Directory.EnumerateDirectories(folder))
         {
             var manifestPath = Path.Combine(directory, ManifestName);
             if (!File.Exists(manifestPath))

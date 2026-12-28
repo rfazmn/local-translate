@@ -73,7 +73,7 @@ public partial class TextsTests
         var inCode = Sources("*.cs").SelectMany(s => UsedInCode().Matches(s))
             .SelectMany(m => m.Groups.Cast<Group>().Skip(1).Where(g => g.Success)).Select(g => Regex.Unescape(g.Value));
         var inWindows = Sources("*.axaml").SelectMany(s => UsedInWindows().Matches(s)).Select(m => m.Groups[1].Value);
-        return [.. inCode, .. inWindows, .. Language.All.Select(l => l.EnglishName), .. new EmbeddedModelCatalog().Models.Select(m => m.Description), "Added by you from disk."];
+        return [.. inCode, .. inWindows, .. Language.All.Select(l => l.EnglishName), .. new EmbeddedModelCatalog().Models.Concat(new EmbeddedModelCatalog().Voices).Select(m => m.Description), "Added by you from disk."];
     }
 
     private static string Placeholders(string text) => string.Join(' ', Placeholder().Matches(text).Select(m => m.Value).Order(StringComparer.Ordinal).Distinct());

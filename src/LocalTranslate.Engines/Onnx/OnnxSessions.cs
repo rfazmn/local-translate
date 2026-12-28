@@ -10,6 +10,7 @@ internal static class OnnxSessions
     private const string WeightsExtension = ".data";
     private const string MinimumExternalSize = "1024";
     private const int MaxThreads = 2;
+    private const int MaxVoiceThreads = 4;
 
     static OnnxSessions()
     {
@@ -19,6 +20,8 @@ internal static class OnnxSessions
 
     public static int Threads { get; } = Math.Clamp(Environment.ProcessorCount / 2, 1, MaxThreads);
 
+    public static int VoiceThreads { get; } = Math.Clamp(Environment.ProcessorCount / 2, 1, MaxVoiceThreads);
+
     public static string RuntimeVersion => OrtEnv.Instance().GetVersionString();
 
     public static RunOptions CreateRunOptions() => new();
@@ -27,6 +30,13 @@ internal static class OnnxSessions
     {
         using var options = CreateOptions();
         options.GraphOptimizationLevel = GraphOptimizationLevel.ORT_DISABLE_ALL;
+        return new InferenceSession(path, options);
+    }
+
+    public static InferenceSession OpenVoice(string path)
+    {
+        using var options = CreateOptions();
+        options.IntraOpNumThreads = VoiceThreads;
         return new InferenceSession(path, options);
     }
 

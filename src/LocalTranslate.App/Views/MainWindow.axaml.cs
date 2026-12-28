@@ -11,6 +11,7 @@ namespace LocalTranslate.App.Views;
 public sealed partial class MainWindow : Window
 {
     private const double CompactWidth = 720;
+    private const double NarrowWidth = 900;
 
     private bool _isRightAltDown;
     private Key? _capturedKey;
@@ -20,7 +21,11 @@ public sealed partial class MainWindow : Window
         InitializeComponent();
         AddHandler(KeyDownEvent, OnCaptureKeyDown, RoutingStrategies.Tunnel, handledEventsToo: true);
         AddHandler(KeyUpEvent, OnCaptureKeyUp, RoutingStrategies.Tunnel, handledEventsToo: true);
-        SizeChanged += (_, e) => Classes.Set("compact", e.NewSize.Width < CompactWidth);
+        SizeChanged += (_, e) =>
+        {
+            Classes.Set("compact", e.NewSize.Width < CompactWidth);
+            Classes.Set("narrow", e.NewSize.Width < NarrowWidth);
+        };
         Deactivated += (_, _) => StopCapture();
         Closed += (_, _) => StopCapture();
     }

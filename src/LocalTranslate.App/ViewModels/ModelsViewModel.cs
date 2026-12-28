@@ -2,6 +2,7 @@ using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using LocalTranslate.Core.Languages;
 using LocalTranslate.Core.Localization;
+using LocalTranslate.Core.Models;
 using LocalTranslate.Core.Translation;
 
 namespace LocalTranslate.App.ViewModels;
@@ -9,6 +10,7 @@ namespace LocalTranslate.App.ViewModels;
 public sealed partial class ModelsViewModel : ObservableObject, IDisposable
 {
     private readonly AppServices _services;
+    private readonly Dictionary<string, VoiceItemViewModel> _voices;
     private readonly ModelItemViewModel[] _models;
     private LanguagePair? _requested;
 
@@ -18,8 +20,10 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         Settings = settings;
         Import = new ModelImportViewModel(services);
         Download = new ModelDownloadViewModel(services, Import);
-        _models = [.. services.Catalog.Models.Select(m => new ModelItemViewModel(m, services))];
+        _voices = services.Catalog.Voices.ToDictionary(v => v.TargetLanguage, v => new VoiceItemViewModel(v, services));
+        _models = [.. services.Catalog.Models.Select(CreateItem)];
         services.Installed.Changed += (_, _) => Dispatcher.UIThread.Post(Refresh);
+        services.InstalledVoices.Changed += (_, _) => Dispatcher.UIThread.Post(Refresh);
         settings.LanguagesChanged += (_, _) =>
         {
             _requested = null;
@@ -56,9 +60,9 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     public void Refresh()
     {
         RefreshOwnModels();
-        foreach (var model in _models.Concat(OwnModels))
+        foreach (var item in _models.Concat(OwnModels).Concat<DownloadItemViewModel>(_voices.Values))
         {
-            model.Refresh();
+            item.Refresh();
         }
 
         var (first, second) = _requested is { } requested
@@ -95,7 +99,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
             ? Texts.Get("No models installed yet. Choose your languages and download a model to start. After that no internet connection is needed.")
             : Texts.Get(
                 OwnModels.Count > 0 ? "{0} of {1} models installed, and {2} of your own, using {3}." : "{0} of {1} models installed, using {3}.",
-                installed, _models.Length, OwnModels.Count, ModelItemViewModel.FormatSize(_services.Installed.GetAll().Sum(m => m.GetDiskSize())));
+                installed, _models.Length, OwnModels.Count, DownloadItemViewModel.FormatSize(_services.Installed.GetAll().Sum(m => m.GetDiskSize())));
     }
 
     public void Dispose()
@@ -104,12 +108,14 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         Import.Dispose();
     }
 
+    private ModelItemViewModel CreateItem(CatalogModel model) => new(model, _voices.GetValueOrDefault(model.TargetLanguage), _services);
+
     private void RefreshOwnModels()
     {
         var own = _services.Installed.GetAll().Where(m => m.Info.IsImported).Select(m => m.Info).OrderBy(m => m.Name, StringComparer.CurrentCulture).ToArray();
         if (!own.Select(m => m.Id).SequenceEqual(OwnModels.Select(m => m.Id)))
         {
-            OwnModels = [.. own.Select(m => OwnModels.FirstOrDefault(v => v.Id == m.Id) ?? new ModelItemViewModel(m, _services))];
+            OwnModels = [.. own.Select(m => OwnModels.FirstOrDefault(v => v.Id == m.Id) ?? CreateItem(m))];
         }
     }
 }

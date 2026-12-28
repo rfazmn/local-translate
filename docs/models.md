@@ -8,6 +8,15 @@ A model translates in one direction, for example Turkish → English. You downlo
 - Every downloaded file is checked against a hash that is part of the app.
 - The models translate sentence by sentence. Slang, single words and technical names are the hardest for them.
 
+## Voices
+
+The app reads text aloud with voices that you download, also on the **Models** page. A voice is in the card of each model that translates into its language, so Turkish → English has the English voice.
+
+- There are voices for Dutch, English, Finnish, French, German, Italian, Portuguese (Brazilian), Spanish, Swedish and Turkish. All are from [Kitten TTS 2 Mini](https://huggingface.co/KittenML/kitten-tts-2-mini) by KittenML.
+- A download has 84 to 95 MB. Most of it is the same for every language, so each further voice downloads only 1 to 12 MB.
+- The popup reads the translation. The Translate page can read both sides, and Win+Alt+V reads the selected text.
+- The app decides with its own rules how words are pronounced. Names, foreign words and the stress of long words are sometimes wrong.
+
 ## Your own models
 
 **Add from Hugging Face** and **Add from disk** on the Models page add other models. The app reads the languages from the files, translates a test sentence and lets you check the result before you add it.

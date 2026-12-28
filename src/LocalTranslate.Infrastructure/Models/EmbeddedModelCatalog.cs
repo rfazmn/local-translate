@@ -10,8 +10,9 @@ public sealed class EmbeddedModelCatalog : IModelCatalog
     {
         using var stream = typeof(EmbeddedModelCatalog).Assembly.GetManifestResourceStream("catalog.models.json")
             ?? throw new InvalidOperationException("The model catalog is missing from the build.");
-        Models = JsonSerializer.Deserialize(stream, InfrastructureJsonContext.Default.CatalogDocument)!.Models;
+        (Models, Voices) = JsonSerializer.Deserialize(stream, InfrastructureJsonContext.Default.CatalogDocument)!;
     }
 
     public IReadOnlyList<CatalogModel> Models { get; }
+    public IReadOnlyList<CatalogModel> Voices { get; }
 }

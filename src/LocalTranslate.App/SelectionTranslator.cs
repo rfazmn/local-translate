@@ -24,8 +24,8 @@ public sealed class SelectionTranslator : IDisposable
     {
         _services = services;
         _logger = services.Loggers.CreateLogger<SelectionTranslator>();
-        _popup = new PopupViewModel(services.Translator, new ReadAloudViewModel(services.Speaker, _logger), new HistoryRecorder(services.History, services.Settings), services.Settings);
-        _readAloud = new ReadAloudViewModel(services.Speaker, _logger);
+        _popup = new PopupViewModel(services.Translator, new ReadAloudViewModel(services.Voices, _logger), new HistoryRecorder(services.History, services.Settings));
+        _readAloud = new ReadAloudViewModel(services.Voices, _logger);
         main.Settings.LanguagesChanged += (_, _) => _replaced.Clear();
         _popup.CloseRequested += (_, _) => Close();
         _popup.ReplaceRequested += (_, _) => _ = RunAsync(ReplaceSelectionAsync);
@@ -87,14 +87,16 @@ public sealed class SelectionTranslator : IDisposable
             }
 
             var language = (await _services.Translator.ResolvePairAsync(selection.Text, token)).Source;
-            _readAloud.Offer((selection.Text, language));
+            _readAloud.Offer(selection.Text, language);
             if (_readAloud.IsAvailable)
             {
                 _ = _readAloud.ToggleAsync();
                 return;
             }
 
-            _popup.ShowProblem(Texts.Get("Windows has no voice for {0}. Add one in the Windows settings under Time & Language > Speech.", Language.Get(language)));
+            _popup.ShowProblem(_services.Catalog.Voices.Any(v => v.TargetLanguage == language)
+                ? Texts.Get("The voice for {0} is not installed. Download it on the Models page.", Language.Get(language))
+                : Texts.Get("There is no voice for {0} yet.", Language.Get(language)));
             Show(selection.Anchor);
         });
     }

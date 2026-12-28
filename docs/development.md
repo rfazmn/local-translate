@@ -10,7 +10,7 @@ dotnet run --project src/LocalTranslate.App
 dotnet test --solution LocalTranslate.slnx
 ```
 
-Tests that need a real model are skipped if it is not installed. Shortcuts, reading the selection and the windows have no automated tests, because they need a real desktop. Try them by hand after changes.
+Tests that need a real model or voice are skipped if it is not installed. Shortcuts, reading the selection and the windows have no automated tests, because they need a real desktop. Try them by hand after changes.
 
 Only one copy of the app runs for each data folder. Set the environment variable `LOCALTRANSLATE_HOME` to another folder to keep test settings and models away from your own.
 
@@ -22,20 +22,22 @@ powershell -ExecutionPolicy Bypass -File build/publish.ps1
 
 - `build/installer.iss` describes the setup file. [Inno Setup](https://jrsoftware.org/isinfo.php), which makes it, is downloaded as a NuGet package (`build/Installer.csproj`), so you do not need to install it.
 - The app is installed for the current user only, so Windows does not ask for an administrator. A running copy is closed before an update.
-- Uninstalling asks whether the models and settings should be deleted too.
+- Uninstalling asks whether the models, voices and settings should be deleted too.
 - Never change `AppId`. Windows would treat the next version as another app.
 
 ## Projects
 
 - `src/LocalTranslate.App`: the windows, made with Avalonia. `AppServices.cs` creates all services. Colors, icons and styles are in `Styles`.
 - `src/LocalTranslate.Core`: rules and interfaces, such as splitting text into sentences and detecting its language. It depends on no user interface, engine or operating system.
-- `src/LocalTranslate.Engines`: runs the models with ONNX Runtime.
+- `src/LocalTranslate.Engines`: runs the models and voices with ONNX Runtime. `Voices` also has the rules for pronunciation.
 - `src/LocalTranslate.Infrastructure`: downloads, installed models, settings, history and log.
-- `src/LocalTranslate.Platform.Windows`: shortcuts, selected text, clipboard, pictures of the screen and reading aloud.
+- `src/LocalTranslate.Platform.Windows`: shortcuts, selected text, clipboard, pictures of the screen and playing sound.
 - `tests/LocalTranslate.Tests`: the tests.
-- `catalog/models.json`: the models that can be downloaded.
+- `catalog/models.json`: the models and voices that can be downloaded.
 
 After a shortcut is pressed, `SelectionTranslator` gets the text from `WindowsSelectionReader`, `TranslationService` translates it, and `PopupWindow` shows the result.
+
+To read a text aloud, `VoiceSpeaker` splits it into sentences. `SpokenText` writes out numbers, dates and units, a pronouncer turns the words into phonemes, `KittenVoiceEngine` makes the sound and `WindowsSoundPlayer` plays it.
 
 ## Texts of the app
 
@@ -52,6 +54,12 @@ English is written directly in the code. `src/LocalTranslate.Core/Localization/t
 3. If it has its own abbreviations, add them in `TextSegmenter`.
 4. Add test sentences to `LanguageDetectorTests` and `TextSegmenterTests`.
 5. Add the authors of the models to `licenses/THIRD_PARTY_NOTICES.md`.
+
+## Adding a voice
+
+1. Write a pronouncer for the language, usually a `RulePronouncer` with a `SpeechProfile` and `NumberWords`, and add it to `KittenVoiceEngine.CreatePronouncer`. The phonemes must be in the `vocab.json` of the voice; others are left out.
+2. Add an entry under `voices` in `catalog/models.json`. Source and target language are both the language of the voice. Copy the revision and the hashes of the shared files from another entry, so that they are not downloaded twice.
+3. Add examples to `SpokenTextTests`, and let someone who speaks the language listen.
 
 ## Code rules
 

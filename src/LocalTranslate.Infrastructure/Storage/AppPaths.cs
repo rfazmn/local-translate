@@ -21,6 +21,7 @@ public sealed class AppPaths
     public string Root { get; }
     public string InstanceName { get; }
     public string Models => Path.Combine(Root, "Models");
+    public string Voices => Path.Combine(Root, "Voices");
     public string Cache => Path.Combine(Root, "Cache");
     public string Logs => Path.Combine(Root, "Logs");
     public string WordsFile => Path.Combine(Root, "Config", "words.json");
